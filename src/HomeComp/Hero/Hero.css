@@ -1,0 +1,587 @@
+
+/* =========================================
+   VARA HERO
+   Architectural Editorial
+   Cinematic Video Background
+========================================= */
+
+.vara-hero {
+  position: relative;
+  width: 100%;
+  min-height: 760px;
+  height: 100svh;
+  max-height: 1050px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: #241e19;
+  color: #ffffff;
+}
+
+/* =========================================
+   CINEMATIC VIDEO BACKGROUND
+========================================= */
+
+.vara-hero-background {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  overflow: hidden;
+  background: #241e19;
+}
+
+.vara-hero-video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  background: #241e19;
+}
+
+/* =========================================
+   CINEMATIC OVERLAY
+========================================= */
+
+.vara-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(22, 18, 15, 0.88) 0%,
+      rgba(22, 18, 15, 0.74) 34%,
+      rgba(22, 18, 15, 0.32) 68%,
+      rgba(22, 18, 15, 0.12) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(22, 18, 15, 0.55) 0%,
+      transparent 35%,
+      rgba(22, 18, 15, 0.13) 100%
+    );
+  pointer-events: none;
+}
+
+.vara-hero-grain {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.12;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+}
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.vara-hero-container {
+  position: relative;
+  width: min(90%, 1440px);
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 150px 0 145px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* =========================================
+   HERO CONTENT
+========================================= */
+
+.vara-hero-content {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 760px);
+  margin-top: 15px;
+  perspective: 1000px;
+}
+
+/* Eyebrow */
+
+.vara-hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 28px;
+  color: #d4bd9c;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2.4px;
+  line-height: 1.7;
+  text-transform: uppercase;
+}
+
+.vara-hero-eyebrow::before {
+  content: "";
+  width: 36px;
+  height: 1px;
+  flex-shrink: 0;
+  background: #a47d49;
+}
+
+/* Heading */
+
+.vara-hero-heading {
+  margin: 0;
+  color: #ffffff;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(64px, 7.3vw, 108px);
+  font-weight: 500;
+  letter-spacing: -2.8px;
+  line-height: 0.94;
+}
+
+.vara-hero-heading-line {
+  display: block;
+  width: fit-content;
+  transform-origin: left center;
+}
+
+.vara-hero-highlight {
+  color: #d0b28a;
+  font-style: italic;
+}
+
+/* Description */
+
+.vara-hero-description {
+  max-width: 600px;
+  margin: 30px 0 0;
+  color: rgba(255, 255, 255, 0.84);
+  font-family: "DM Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.85;
+}
+
+/* =========================================
+   CTA BUTTONS
+========================================= */
+
+.vara-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 15px;
+  margin-top: 36px;
+}
+
+.vara-btn {
+  position: relative;
+  min-height: 56px;
+  padding: 0 23px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+  overflow: hidden;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-decoration: none;
+  transition:
+    color 0.35s ease,
+    background 0.35s ease,
+    border-color 0.35s ease,
+    transform 0.35s ease;
+}
+
+.vara-btn svg {
+  flex-shrink: 0;
+  transition: transform 0.35s ease;
+}
+
+.vara-btn:hover svg {
+  transform: translateX(5px);
+}
+
+.vara-btn-primary {
+  color: #241e19;
+  background: #c6a477;
+  border: 1px solid #c6a477;
+}
+
+.vara-btn-primary:hover {
+  color: #efe8da;
+  background: #8d693e;
+  border-color: #8d693e;
+  transform: translateY(-3px);
+}
+
+.vara-btn-outline {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(239, 232, 218, 0.7);
+  backdrop-filter: blur(5px);
+}
+
+.vara-btn-outline:hover {
+  color: #241e19;
+  background: #efe8da;
+  border-color: #efe8da;
+  transform: translateY(-3px);
+}
+
+/* =========================================
+   BOTTOM NAVIGATION
+========================================= */
+
+.vara-hero-bottom {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Pagination */
+
+.vara-hero-pagination {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.vara-slide-number {
+  position: relative;
+  min-width: 38px;
+  padding: 0 0 12px;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.55);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.vara-slide-number:hover,
+.vara-slide-number.active {
+  color: #d4bd9c;
+}
+
+.vara-slide-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: rgba(239, 232, 218, 0.25);
+}
+
+.vara-slide-progress::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #c6a477;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.vara-slide-number.active .vara-slide-progress::after {
+  transform: scaleX(1);
+  transition: transform 6s linear;
+}
+
+/* Arrow Controls */
+
+.vara-hero-arrows {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.vara-hero-arrows button {
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #efe8da;
+  background: rgba(239, 232, 218, 0.06);
+  border: 1px solid rgba(239, 232, 218, 0.42);
+  cursor: pointer;
+  transition:
+    color 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.vara-hero-arrows button:hover {
+  color: #241e19;
+  background: #c6a477;
+  border-color: #c6a477;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   SCROLL INDICATOR
+========================================= */
+
+.vara-scroll-indicator {
+  position: absolute;
+  z-index: 3;
+  right: max(5%, calc((100% - 1440px) / 2));
+  bottom: 65px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: rgba(239, 232, 218, 0.75);
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-decoration: none;
+  writing-mode: vertical-rl;
+  transition: color 0.3s ease;
+}
+
+.vara-scroll-indicator:hover {
+  color: #d4bd9c;
+}
+
+.vara-scroll-indicator i {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: 52px;
+  overflow: hidden;
+  background: rgba(239, 232, 218, 0.35);
+}
+
+.vara-scroll-indicator i::after {
+  content: "";
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #c6a477;
+  animation: varaScrollLine 1.8s ease-in-out infinite;
+}
+
+@keyframes varaScrollLine {
+  0% {
+    top: -100%;
+  }
+
+  100% {
+    top: 100%;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+  .vara-hero {
+    min-height: 700px;
+  }
+
+  .vara-hero-container {
+    width: 88%;
+    padding: 140px 0 130px;
+  }
+
+  .vara-hero-content {
+    max-width: 680px;
+  }
+
+  .vara-hero-heading {
+    font-size: clamp(65px, 8vw, 88px);
+  }
+
+  .vara-hero-description {
+    max-width: 540px;
+    font-size: 15px;
+  }
+
+  .vara-hero-bottom {
+    bottom: 55px;
+  }
+
+  .vara-scroll-indicator {
+    right: 4%;
+    bottom: 55px;
+  }
+
+  .vara-hero-overlay {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(22, 18, 15, 0.87) 0%,
+        rgba(22, 18, 15, 0.68) 55%,
+        rgba(22, 18, 15, 0.28) 100%
+      ),
+      linear-gradient(
+        0deg,
+        rgba(22, 18, 15, 0.5),
+        transparent 45%
+      );
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+  .vara-hero {
+    min-height: 680px;
+    height: 88svh;
+    max-height: 850px;
+  }
+
+  .vara-hero-container {
+    width: 88%;
+    padding: 120px 0 130px;
+  }
+
+  .vara-hero-content {
+    width: 100%;
+    margin-top: 0;
+  }
+
+  .vara-hero-eyebrow {
+    gap: 12px;
+    margin-bottom: 23px;
+    font-size: 12px;
+    letter-spacing: 1.4px;
+  }
+
+  .vara-hero-eyebrow::before {
+    width: 23px;
+  }
+
+  .vara-hero-heading {
+    font-size: clamp(54px, 10.5vw, 76px);
+    letter-spacing: -1.8px;
+    line-height: 0.98;
+  }
+
+  .vara-hero-description {
+    max-width: 500px;
+    margin-top: 24px;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .vara-hero-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .vara-btn {
+    width: fit-content;
+    min-height: 53px;
+    padding: 0 19px;
+    font-size: 13px;
+  }
+
+  .vara-hero-bottom {
+    bottom: 35px;
+  }
+
+  .vara-hero-pagination {
+    gap: 17px;
+  }
+
+  .vara-hero-arrows {
+    gap: 7px;
+  }
+
+  .vara-hero-arrows button {
+    width: 39px;
+    height: 39px;
+  }
+
+  .vara-scroll-indicator {
+    display: none;
+  }
+
+  .vara-hero-overlay {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(22, 18, 15, 0.88) 0%,
+        rgba(22, 18, 15, 0.68) 100%
+      ),
+      linear-gradient(
+        0deg,
+        rgba(22, 18, 15, 0.55),
+        transparent 65%
+      );
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 390px) {
+  .vara-hero {
+    min-height: 650px;
+    height: 90svh;
+  }
+
+  .vara-hero-container {
+    width: 89%;
+  }
+
+  .vara-hero-heading {
+    font-size: clamp(49px, 12vw, 60px);
+  }
+
+  .vara-hero-description {
+    font-size: 13px;
+  }
+
+  .vara-hero-pagination {
+    gap: 12px;
+  }
+
+  .vara-hero-arrows button {
+    width: 35px;
+    height: 35px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.vara-hero button:focus-visible,
+.vara-hero a:focus-visible {
+  outline: 2px solid #d4bd9c;
+  outline-offset: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vara-hero *,
+  .vara-hero *::before,
+  .vara-hero *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

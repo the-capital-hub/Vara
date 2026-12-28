@@ -1,0 +1,726 @@
+
+:root {
+  --vara-charcoal: #241E19;
+  --vara-limestone: #EFE8DA;
+  --vara-sandstone: #C6B39D;
+  --vara-brass: #A47D49;
+  --vara-paper: #FFFFFF;
+}
+
+/* =========================================
+   MAIN INTRO SECTION
+========================================= */
+
+.vara-intro {
+  position: relative;
+  width: 100%;
+  padding: 25px 0;
+  overflow: hidden;
+  background: var(--vara-limestone);
+  color: var(--vara-charcoal);
+}
+
+.vara-intro-container {
+  width: 100%;
+  max-width: 1800px;
+  min-height: 760px;
+  margin: 0 auto;
+  padding: 35px 5.7%;
+  display: grid;
+  grid-template-columns: 0.94fr 1.06fr;
+  align-items: center;
+  column-gap: 55px;
+}
+
+/* =========================================
+   LEFT CONTENT
+========================================= */
+
+.vara-intro-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 720px;
+  animation: varaIntroReveal 0.9s ease both;
+}
+
+@keyframes varaIntroReveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Eyebrow */
+
+.vara-intro-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 43px;
+}
+
+.vara-intro-eyebrow span:first-child {
+  color: var(--vara-charcoal);
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2.4px;
+  white-space: nowrap;
+}
+
+.vara-intro-eyebrow-line {
+  width: 125px;
+  height: 1px;
+  background: var(--vara-brass);
+}
+
+/* Heading */
+
+.vara-intro-heading {
+  margin: 0;
+  color: var(--vara-charcoal);
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(54px, 5.1vw, 82px);
+  font-weight: 500;
+  line-height: 0.99;
+  letter-spacing: -2px;
+  white-space: nowrap;
+}
+
+.vara-intro-heading em {
+  color: var(--vara-brass);
+  font-weight: 500;
+  font-style: italic;
+}
+
+/* Heading Accent */
+
+.vara-intro-heading-accent {
+  width: 95px;
+  height: 4px;
+  margin: 32px 0 35px;
+  background: var(--vara-brass);
+}
+
+/* Description */
+
+.vara-intro-description {
+  width: 100%;
+  max-width: 690px;
+}
+
+.vara-intro-description p {
+  margin: 0 0 23px;
+  color: rgba(36, 30, 25, 0.84);
+  font-family: "DM Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+.vara-intro-description .vara-intro-lead {
+  color: var(--vara-charcoal);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+/* CTA */
+
+.vara-intro-button {
+  width: fit-content;
+  min-height: 62px;
+  margin-top: 17px;
+  padding: 0 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  background: var(--vara-brass);
+  border: 1px solid var(--vara-brass);
+  color: var(--vara-paper);
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background 0.35s ease,
+    color 0.35s ease,
+    transform 0.35s ease;
+}
+
+.vara-intro-button:hover {
+  background: var(--vara-charcoal);
+  border-color: var(--vara-charcoal);
+  color: var(--vara-paper);
+  transform: translateY(-3px);
+}
+
+.vara-intro-button svg {
+  transition: transform 0.3s ease;
+}
+
+.vara-intro-button:hover svg {
+  transform: translateX(5px);
+}
+
+/* =========================================
+   DESIGN AREAS
+========================================= */
+
+.vara-intro-areas {
+  width: 100%;
+  max-width: 700px;
+  margin-top: 55px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+}
+
+.vara-intro-area {
+  min-height: 78px;
+  padding: 0 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  border-right: 1px solid rgba(164, 125, 73, 0.42);
+  text-align: center;
+}
+
+.vara-intro-area:first-child {
+  padding-left: 0;
+}
+
+.vara-intro-area:last-child {
+  padding-right: 0;
+  border-right: none;
+}
+
+.vara-intro-area-icon {
+  width: 29px;
+  height: 29px;
+  color: var(--vara-charcoal);
+}
+
+.vara-intro-area span {
+  color: var(--vara-charcoal);
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+/* =========================================
+   RIGHT IMAGE COMPOSITION
+========================================= */
+
+.vara-intro-visual {
+  position: relative;
+  width: 100%;
+  min-height: 700px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Background Panel */
+
+.vara-intro-image-backdrop {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 12%;
+  width: 53%;
+  height: 100%;
+  background: rgba(198, 179, 157, 0.24);
+}
+
+/* Main Architectural Image */
+
+.vara-intro-main-image {
+  position: absolute;
+  top: 9%;
+  right: 0;
+  width: 96%;
+  height: 87%;
+  z-index: 1;
+  overflow: hidden;
+  background: var(--vara-sandstone);
+  border: 1px solid rgba(164, 125, 73, 0.65);
+
+  /* Smooth Architectural Arch */
+  border-radius: 50% 50% 0 0 / 27% 27% 0 0;
+}
+
+.vara-intro-main-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 1.2s ease;
+}
+
+.vara-intro-main-image:hover img {
+  transform: scale(1.035);
+}
+
+/* Detail Image Overlap */
+
+.vara-intro-detail-image {
+  display: none;
+  position: absolute;
+  left: -1%;
+  bottom: 5%;
+  width: 33%;
+  height: 43%;
+  z-index: 2;
+  padding: 6px;
+  overflow: hidden;
+  background: var(--vara-paper);
+  border: 1px solid rgba(164, 125, 73, 0.12);
+  box-shadow: 0 12px 35px rgba(36, 30, 25, 0.13);
+}
+
+.vara-intro-detail-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.8s ease;
+}
+
+.vara-intro-detail-image:hover img {
+  transform: scale(1.045);
+}
+
+/* Original VARA Logo */
+
+.vara-intro-logo {
+  position: absolute;
+  top: -3%;
+  right: 0;
+  width: 180px;
+  z-index: 3;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.vara-intro-logo img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* =========================================
+   LARGE LAPTOP
+========================================= */
+
+@media (max-width: 1400px) {
+  .vara-intro-container {
+    column-gap: 38px;
+    padding-right: 5%;
+    padding-left: 5%;
+  }
+
+  .vara-intro-heading {
+    font-size: clamp(51px, 5.1vw, 72px);
+  }
+
+  .vara-intro-visual {
+    min-height: 640px;
+  }
+
+  .vara-intro-description p {
+    font-size: 15px;
+  }
+
+  .vara-intro-description .vara-intro-lead {
+    font-size: 17px;
+  }
+
+  .vara-intro-logo {
+    width: 155px;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+  .vara-intro-container {
+    min-height: auto;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 28px;
+    padding: 55px 4%;
+  }
+
+  .vara-intro-heading {
+    font-size: clamp(45px, 5.4vw, 60px);
+    letter-spacing: -1.2px;
+  }
+
+  .vara-intro-eyebrow {
+    margin-bottom: 30px;
+  }
+
+  .vara-intro-description p {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .vara-intro-description .vara-intro-lead {
+    font-size: 16px;
+  }
+
+  .vara-intro-visual {
+    min-height: 540px;
+  }
+
+  .vara-intro-main-image {
+    width: 100%;
+  }
+
+  .vara-intro-detail-image {
+    width: 35%;
+    height: 39%;
+  }
+
+  .vara-intro-logo {
+    width: 125px;
+  }
+
+  .vara-intro-areas {
+    margin-top: 35px;
+  }
+
+  .vara-intro-area {
+    padding: 0 6px;
+  }
+
+  .vara-intro-area span {
+    font-size: 12px;
+    letter-spacing: 0.3px;
+  }
+}
+
+/* =========================================
+   SMALL TABLET
+========================================= */
+
+@media (max-width: 800px) {
+  .vara-intro-container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 45px 6%;
+  }
+
+  .vara-intro-content {
+    max-width: 720px;
+  }
+
+  .vara-intro-heading {
+    font-size: clamp(53px, 8vw, 75px);
+  }
+
+  .vara-intro-description p {
+    font-size: 15px;
+  }
+
+  .vara-intro-visual {
+    min-height: 620px;
+  }
+
+  .vara-intro-main-image {
+    width: 91%;
+    right: 0;
+  }
+
+  .vara-intro-detail-image {
+    left: 0;
+    width: 31%;
+  }
+
+  .vara-intro-logo {
+    width: 145px;
+  }
+
+  .vara-intro-areas {
+    max-width: 650px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .vara-intro {
+    padding: 15px 0;
+  }
+
+  .vara-intro-container {
+    padding: 32px 22px;
+    gap: 35px;
+  }
+
+  .vara-intro-eyebrow {
+    gap: 15px;
+    margin-bottom: 24px;
+  }
+
+  .vara-intro-eyebrow span:first-child {
+    font-size: 12px;
+    letter-spacing: 1.8px;
+  }
+
+  .vara-intro-eyebrow-line {
+    width: 70px;
+  }
+
+  .vara-intro-heading {
+    font-size: clamp(42px, 11.5vw, 58px);
+    line-height: 1.02;
+    letter-spacing: -1px;
+  }
+
+  .vara-intro-heading-accent {
+    width: 65px;
+    height: 3px;
+    margin: 23px 0;
+  }
+
+  .vara-intro-description p {
+    margin-bottom: 17px;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .vara-intro-description .vara-intro-lead {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .vara-intro-button {
+    width: 100%;
+    min-height: 56px;
+    margin-top: 10px;
+    padding: 0 18px;
+    font-size: 14px;
+  }
+
+  .vara-intro-areas {
+    margin-top: 32px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 15px;
+  }
+
+  .vara-intro-area {
+    min-height: 75px;
+    padding: 8px;
+  }
+
+  .vara-intro-area:nth-child(2) {
+    border-right: none;
+  }
+
+  .vara-intro-area span {
+    font-size: 12px;
+    letter-spacing: 0.4px;
+  }
+
+  .vara-intro-visual {
+    min-height: 420px;
+  }
+
+  .vara-intro-image-backdrop {
+    left: 12%;
+    width: 55%;
+  }
+
+  .vara-intro-main-image {
+    top: 7%;
+    right: 0;
+    width: 94%;
+    height: 85%;
+    border-radius: 50% 50% 0 0 / 23% 23% 0 0;
+  }
+
+  .vara-intro-detail-image {
+    left: 0;
+    bottom: 1%;
+    width: 35%;
+    height: 39%;
+    padding: 4px;
+  }
+
+  .vara-intro-logo {
+    top: -4%;
+    right: 0;
+    width: 105px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .vara-intro-container {
+    padding-right: 17px;
+    padding-left: 17px;
+  }
+
+  .vara-intro-heading {
+    font-size: 40px;
+  }
+
+  .vara-intro-visual {
+    min-height: 350px;
+  }
+
+  .vara-intro-logo {
+    width: 90px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .vara-intro-content,
+  .vara-intro-main-image img,
+  .vara-intro-detail-image img,
+  .vara-intro-button,
+  .vara-intro-button svg {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* =========================================
+   VARA INTRO ANIMATION SUPPORT
+========================================= */
+
+.vara-intro {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Text animation initial states are controlled by GSAP.
+   Keep content visible if JavaScript is unavailable. */
+
+.vara-intro-content,
+.vara-intro-visual {
+  position: relative;
+}
+
+.vara-intro-heading {
+  will-change: transform, opacity;
+}
+
+.vara-intro-heading-accent {
+  transform-origin: left center;
+}
+
+/* Main image reveal */
+
+.vara-intro-main-image {
+  overflow: hidden;
+  border: 1px solid rgba(164, 125, 73, 0.65);
+  will-change: clip-path, opacity;
+}
+
+.vara-intro-main-image img {
+  will-change: transform;
+}
+
+/* Detail image */
+
+.vara-intro-detail-image {
+  z-index: 2;
+  will-change: transform, opacity;
+}
+
+.vara-intro-detail-image img {
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.vara-intro-detail-image:hover img {
+  transform: scale(1.055);
+}
+
+/* Design area interaction */
+
+.vara-intro-area {
+  transition:
+    transform 0.35s ease,
+    color 0.35s ease;
+}
+
+.vara-intro-area:hover {
+  transform: translateY(-4px);
+}
+
+.vara-intro-area-icon {
+  transition:
+    color 0.35s ease,
+    transform 0.35s ease;
+}
+
+.vara-intro-area:hover .vara-intro-area-icon {
+  color: #a47d49;
+  transform: translateY(-2px);
+}
+
+/* CTA interaction */
+
+.vara-intro-button {
+  transition:
+    color 0.35s ease,
+    background 0.35s ease,
+    border-color 0.35s ease,
+    transform 0.35s ease;
+}
+
+.vara-intro-button svg {
+  transition: transform 0.35s ease;
+}
+
+.vara-intro-button:hover svg {
+  transform: translateX(5px);
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .vara-intro *,
+  .vara-intro *::before,
+  .vara-intro *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+.vara-desktop-break {
+  display: block;
+}
+
+@media (max-width: 767px) {
+  .vara-desktop-break {
+    display: none;
+  }
+}

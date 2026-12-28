@@ -1,0 +1,472 @@
+
+/* =========================================
+   VARA DESIGN APPROACH
+   Premium Architectural Editorial
+========================================= */
+
+.vara-approach {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 65px 0 55px;
+  background: #efe8da;
+  color: #241e19;
+}
+
+.vara-approach-container {
+  width: min(94%, 1500px);
+  margin: 0 auto;
+}
+
+/* MAIN LAYOUT */
+
+.vara-approach-main {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.9fr 1.3fr;
+  align-items: center;
+  gap: 38px;
+  min-height: 475px;
+}
+
+/* CONTENT */
+
+.vara-approach-content {
+  position: relative;
+  z-index: 2;
+  padding: 15px 0;
+}
+
+.vara-approach-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 23px;
+}
+
+.vara-approach-eyebrow span:first-child {
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #241e19;
+}
+
+.vara-approach-eyebrow-line {
+  width: 75px;
+  height: 1px;
+  background: #a47d49;
+  transform-origin: left center;
+}
+
+.vara-approach-heading {
+  white-space: nowrap;
+  margin: 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(43px, 4.5vw, 68px);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -1.5px;
+  color: #241e19;
+}
+
+.vara-approach-heading em {
+  font-weight: 500;
+  color: #a47d49;
+}
+
+.vara-approach-accent {
+  display: block;
+  width: 65px;
+  height: 3px;
+  margin-top: 23px;
+  background: #a47d49;
+  transform-origin: left center;
+}
+
+.vara-approach-description {
+  
+  max-width: 480px;
+  margin: 28px 0 0;
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.85;
+  color: #51473e;
+}
+
+/* CTA */
+
+.vara-approach-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 27px;
+  padding: 16px 25px;
+  border: 1px solid #a47d49;
+  background: #a47d49;
+  color: #ffffff;
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background 350ms ease,
+    color 350ms ease,
+    gap 350ms ease;
+}
+
+.vara-approach-button svg {
+  transition: transform 350ms ease;
+}
+
+.vara-approach-button:hover {
+  gap: 30px;
+  background: transparent;
+  color: #241e19;
+}
+
+.vara-approach-button:hover svg {
+  transform: translateX(4px);
+}
+
+.vara-approach-button:focus-visible {
+  outline: 2px solid #241e19;
+  outline-offset: 4px;
+}
+
+/* IMAGE */
+
+.vara-approach-visual {
+  position: relative;
+  width: 100%;
+  height: 475px;
+  overflow: hidden;
+  background: #c6b39d;
+  isolation: isolate;
+}
+
+.vara-approach-visual > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform-origin: center;
+  transition: transform 1000ms cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+.vara-approach-visual:hover > img {
+  transform: scale(1.035);
+}
+
+.vara-approach-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(36, 30, 25, 0.02) 55%,
+    rgba(36, 30, 25, 0.42) 100%
+  );
+  pointer-events: none;
+}
+
+.vara-approach-image-caption {
+  position: absolute;
+  right: 22px;
+  bottom: 20px;
+  z-index: 2;
+}
+
+.vara-approach-image-caption span {
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #ffffff;
+}
+
+/* PRINCIPLES */
+
+.vara-principles-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 36px;
+}
+
+.vara-principle-card {
+  position: relative;
+  min-width: 0;
+  min-height: 230px;
+  padding: 26px 24px 22px;
+  border: 1px solid rgba(164, 125, 73, 0.42);
+  background: rgba(255, 255, 255, 0.22);
+  transition:
+    background 400ms ease,
+    border-color 400ms ease,
+    transform 400ms ease,
+    box-shadow 400ms ease;
+}
+
+.vara-principle-card:hover {
+  transform: translateY(-5px);
+  border-color: #a47d49;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 12px 28px rgba(36, 30, 25, 0.06);
+}
+
+.vara-principle-top {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.vara-principle-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  flex-shrink: 0;
+  color: #a47d49;
+  transition:
+    transform 400ms ease,
+    color 400ms ease;
+}
+
+.vara-principle-icon svg {
+  width: 55px;
+  height: 55px;
+  transition: transform 400ms ease;
+}
+
+.vara-principle-card:hover .vara-principle-icon {
+  color: #8b683c;
+  transform: translateY(-3px);
+}
+
+.vara-principle-card:hover .vara-principle-icon svg {
+  transform: scale(1.06);
+}
+
+.vara-principle-title-wrap {
+  position: relative;
+  min-width: 0;
+}
+
+.vara-principle-number {
+  display: none;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  color: #a47d49;
+}
+
+.vara-principle-title-wrap h3 {
+  margin: 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(22px, 2vw, 30px);
+  font-weight: 600;
+  line-height: 1;
+  color: #241e19;
+}
+
+.vara-principle-accent {
+  display: block;
+  width: 45px;
+  height: 2px;
+  margin-top: 17px;
+  background: #a47d49;
+  transform-origin: left center;
+  transition: width 400ms ease;
+}
+
+.vara-principle-card:hover .vara-principle-accent {
+  width: 65px;
+}
+
+.vara-principle-card > p {
+  margin: 20px 0 0;
+  padding-left: 29px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.75;
+  color: #51473e;
+}
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+  .vara-approach {
+    padding: 55px 0 45px;
+  }
+
+  .vara-approach-main {
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 25px;
+    min-height: 410px;
+  }
+
+  .vara-approach-visual {
+    height: 410px;
+  }
+
+  .vara-approach-heading {
+    font-size: clamp(39px, 5vw, 55px);
+  }
+
+  .vara-principles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+  }
+
+  .vara-principle-card {
+    min-height: 190px;
+  }
+
+  .vara-principle-title-wrap h3 {
+    font-size: 29px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .vara-approach {
+    padding: 42px 0 35px;
+  }
+
+  .vara-approach-container {
+    width: 90%;
+  }
+
+  .vara-approach-main {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 25px;
+    min-height: auto;
+  }
+
+  .vara-approach-content {
+    padding: 0;
+  }
+
+  .vara-approach-eyebrow {
+    margin-bottom: 17px;
+  }
+
+  .vara-approach-heading {
+    font-size: clamp(40px, 10vw, 55px);
+    line-height: 1;
+    letter-spacing: -1px;
+  }
+
+  .vara-approach-accent {
+    margin-top: 17px;
+  }
+
+  .vara-approach-description {
+    margin-top: 18px;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .vara-approach-button {
+    margin-top: 20px;
+    padding: 14px 19px;
+    font-size: 13px;
+  }
+
+  .vara-approach-visual {
+    height: 310px;
+  }
+
+  .vara-approach-image-caption {
+    right: 15px;
+    bottom: 15px;
+  }
+
+  .vara-principles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  .vara-principle-card {
+    min-height: 195px;
+    padding: 17px 13px;
+  }
+
+  .vara-principle-top {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .vara-principle-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .vara-principle-icon svg {
+    width: 36px;
+    height: 36px;
+  }
+
+  .vara-principle-title-wrap h3 {
+    font-size: clamp(21px, 5vw, 27px);
+  }
+
+  .vara-principle-accent {
+    width: 35px;
+    margin-top: 11px;
+  }
+
+  .vara-principle-card > p {
+    margin-top: 13px;
+    padding-left: 0;
+    font-size: 12px;
+    line-height: 1.65;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+  .vara-principles-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vara-principle-card {
+    min-height: auto;
+    padding: 20px;
+  }
+
+  .vara-principle-top {
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .vara-principle-card > p {
+    padding-left: 57px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .vara-approach-visual > img,
+  .vara-principle-card,
+  .vara-principle-icon,
+  .vara-principle-icon svg,
+  .vara-principle-accent,
+  .vara-approach-button,
+  .vara-approach-button svg {
+    transition: none !important;
+  }
+}

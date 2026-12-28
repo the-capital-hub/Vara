@@ -1,0 +1,70 @@
+.vara-whatsapp-button {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  z-index: 9999;
+
+  width: 58px;
+  height: 58px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #ffffff;
+  background: #25D366;
+
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+
+  box-shadow: 0 5px 22px rgba(36, 30, 25, 0.2);
+
+  text-decoration: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.vara-whatsapp-button:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 9px 26px rgba(36, 30, 25, 0.25);
+}
+
+.vara-whatsapp-tooltip {
+  position: absolute;
+  right: 70px;
+  top: 50%;
+  transform: translate(8px, -50%);
+
+  width: max-content;
+  padding: 11px 15px;
+
+  color: #ffffff;
+  background: #241E19;
+
+  font-family: var(--font-body);
+  font-size: 12px;
+  letter-spacing: 0.03em;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition: all 0.3s ease;
+}
+
+.vara-whatsapp-button:hover .vara-whatsapp-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(0, -50%);
+}
+
+@media (max-width: 600px) {
+  .vara-whatsapp-button {
+    width: 52px;
+    height: 52px;
+    right: 16px;
+    bottom: 18px;
+  }
+
+  .vara-whatsapp-tooltip {
+    display: none;
+  }
+}
