@@ -394,14 +394,7 @@ const Hero = () => {
       </div>
 
       {/* Scroll Indicator */}
-      <a
-        href="#intro"
-        className="vara-scroll-indicator"
-        aria-label="Scroll to introduction section"
-      >
-        <span>SCROLL</span>
-        <i aria-hidden="true" />
-      </a>
+      
     </section>
   );
 };

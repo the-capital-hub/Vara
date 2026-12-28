@@ -5,6 +5,7 @@ import Home from './Pages/Home/Home'
 import WhatsAppButton from './components/WhatsAppButton/WhatsAppButton'
 import Footer from './components/Footer/Footer'
 import VaraIntro from './components/VaraIntro/VaraIntro'
+import ScrollToTop from './components/ScrollToTop/ScrollToTop'
 
 
 const App = () => {
@@ -13,6 +14,7 @@ const App = () => {
     <VaraIntro>
     
     <Navbar/>
+    <ScrollToTop/>
   
     <main>
       <Routes>
