@@ -564,6 +564,7 @@
 }
 
 .discuss-process-heading h2 {
+  color:#efe8da;
   margin: 20px 0 0;
   font-family: "Cormorant Garamond", serif;
   font-size: clamp(40px, 4vw, 55px);
