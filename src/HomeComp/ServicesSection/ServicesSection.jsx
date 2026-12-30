@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import "./ServicesSection.css";
+import styles from "./ServicesSection.module.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -78,7 +78,10 @@ const ServicesSection = () => {
       if (reducedMotion) return;
 
       const introItems = section.querySelectorAll(
-        ".vara-services-eyebrow, .vara-services-heading, .vara-services-heading-accent, .vara-services-description"
+        `.${styles.eyebrow},
+         .${styles.heading},
+         .${styles.headingAccent},
+         .${styles.description}`
       );
 
       gsap.fromTo(
@@ -91,7 +94,7 @@ const ServicesSection = () => {
           stagger: 0.13,
           ease: "power3.out",
           scrollTrigger: {
-            trigger: section.querySelector(".vara-services-top"),
+            trigger: section.querySelector(`.${styles.top}`),
             start: "top 82%",
             once: true,
           },
@@ -99,7 +102,7 @@ const ServicesSection = () => {
       );
 
       gsap.fromTo(
-        section.querySelectorAll(".vara-service-card"),
+        section.querySelectorAll(`.${styles.serviceCard}`),
         { y: 45, opacity: 0 },
         {
           y: 0,
@@ -108,28 +111,32 @@ const ServicesSection = () => {
           stagger: 0.14,
           ease: "power3.out",
           scrollTrigger: {
-            trigger: section.querySelector(".vara-services-grid"),
+            trigger: section.querySelector(`.${styles.grid}`),
             start: "top 85%",
             once: true,
           },
         }
       );
 
-      gsap.fromTo(
-        section.querySelector(".vara-services-bottom"),
-        { y: 18, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.7,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: section.querySelector(".vara-services-bottom"),
-            start: "top 95%",
-            once: true,
-          },
-        }
-      );
+      const bottom = section.querySelector(`.${styles.bottom}`);
+
+      if (bottom) {
+        gsap.fromTo(
+          bottom,
+          { y: 18, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.7,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: bottom,
+              start: "top 95%",
+              once: true,
+            },
+          }
+        );
+      }
     }, section);
 
     return () => context.revert();
@@ -137,71 +144,74 @@ const ServicesSection = () => {
 
   return (
     <section
-      className="vara-services"
+      className={styles.services}
       id="services"
       ref={sectionRef}
     >
-      <div className="vara-services-container">
-        <div className="vara-services-top">
-          <div className="vara-services-intro">
-            <div className="vara-services-eyebrow">
+      <div className={styles.container}>
+        <div className={styles.top}>
+          <div className={styles.intro}>
+            <div className={styles.eyebrow}>
               <span>OUR SERVICES</span>
-              <span className="vara-services-eyebrow-line" />
+              <span className={styles.eyebrowLine} />
             </div>
 
-            <h2 className="vara-services-heading">
+            <h2 className={styles.heading}>
               Thoughtful Design. Meaningful{" "}
               <em>Spaces.</em>
             </h2>
 
-            <span className="vara-services-heading-accent" />
+            <span className={styles.headingAccent} />
 
-            <p className="vara-services-description">
+            <p className={styles.description}>
               We offer design-led solutions that respond to the unique
               character, requirements and aspirations of every project.
             </p>
           </div>
         </div>
 
-        <div className="vara-services-grid">
+        <div className={styles.grid}>
           {services.map((service) => {
             const Icon = service.icon;
 
             return (
               <Link
                 to={service.link}
-                className="vara-service-card"
+                className={styles.serviceCard}
                 key={service.number}
                 aria-label={`Explore ${service.title} ${service.secondLine}`}
               >
                 <img
-                  className="vara-service-image"
+                  className={styles.serviceImage}
                   src={service.image}
                   alt={service.alt}
                   loading="lazy"
                   decoding="async"
                 />
 
-                <div className="vara-service-overlay" />
+                <div className={styles.serviceOverlay} />
 
-                <div className="vara-service-content">
-                  <div className="vara-service-icon">
+                <div className={styles.serviceContent}>
+                  <div className={styles.serviceIcon}>
                     <Icon strokeWidth={1.35} />
                   </div>
 
-                  <span className="vara-service-divider" />
+                  <span className={styles.serviceDivider} />
 
-                  <h3 className="vara-service-title">
+                  <h3 className={styles.serviceTitle}>
                     <span>{service.title}</span>
                     <span>{service.secondLine}</span>
                   </h3>
 
-                  <div className="vara-service-arrow" aria-hidden="true">
+                  <div
+                    className={styles.serviceArrow}
+                    aria-hidden="true"
+                  >
                     <ArrowUpRight strokeWidth={1.5} />
                   </div>
                 </div>
 
-                <span className="vara-service-number">
+                <span className={styles.serviceNumber}>
                   {service.number}
                 </span>
               </Link>
@@ -209,10 +219,13 @@ const ServicesSection = () => {
           })}
         </div>
 
-        <div className="vara-services-bottom">
+        <div className={styles.bottom}>
           <span>DESIGN / PLANNING / VISUALISATION</span>
 
-          <Link to="/services" className="vara-services-view-all">
+          <Link
+            to="/services"
+            className={styles.viewAll}
+          >
             <span>View All Services</span>
             <ArrowUpRight size={17} strokeWidth={1.5} />
           </Link>

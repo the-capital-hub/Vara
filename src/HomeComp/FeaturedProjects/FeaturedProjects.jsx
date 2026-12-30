@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import "./FeaturedProjects.css";
+import styles from "./FeaturedProjects.module.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -15,7 +15,7 @@ const projects = [
     category: "Residential Architecture",
     image: "/images/arun-residence.jpg",
     link: "/projects/arun-residence",
-    className: "vara-project-large",
+    className: "large",
     alt: "Arun's Residence architectural exterior concept",
   },
   {
@@ -24,7 +24,7 @@ const projects = [
     category: "Residential Architecture",
     image: "/images/kavitha-residence.jpg",
     link: "/projects/kavitha-residence",
-    className: "vara-project-side",
+    className: "side",
     alt: "Kavitha Residence architectural exterior concept",
   },
   {
@@ -33,7 +33,7 @@ const projects = [
     category: "Residential Architecture",
     image: "/images/sharma-residence.jpg",
     link: "/projects/sharma-residence",
-    className: "vara-project-side",
+    className: "side",
     alt: "Sharma's Residence architectural exterior concept",
   },
   {
@@ -42,7 +42,7 @@ const projects = [
     category: "Residential Interiors",
     image: "/images/mohanraj-residence.jpg",
     link: "/projects/mohanraj-residence",
-    className: "vara-project-small",
+    className: "small",
     alt: "Mohanraj Residence interior design concept",
   },
   {
@@ -51,7 +51,7 @@ const projects = [
     category: "Residential Interiors",
     image: "/images/ramkumar-residence.jpg",
     link: "/projects/ramkumar-residence",
-    className: "vara-project-small",
+    className: "small",
     alt: "Ramkumar Residence interior design concept",
   },
   {
@@ -60,7 +60,7 @@ const projects = [
     category: "Residential Interiors",
     image: "/images/sivachandran-residence.jpg",
     link: "/projects/sivachandran-residence",
-    className: "vara-project-small",
+    className: "small",
     alt: "Sivachandran Residence interior design concept",
   },
   {
@@ -69,7 +69,7 @@ const projects = [
     category: "Commercial Architecture",
     image: "/images/easwaran-food-court.jpg",
     link: "/projects/easwaran-kovil-bridge-food-court",
-    className: "vara-project-small",
+    className: "small",
     alt: "Easwaran Kovil Bridge Food Court commercial design concept",
   },
 ];
@@ -79,7 +79,8 @@ const FeaturedProjects = () => {
 
   useLayoutEffect(() => {
     const section = sectionRef.current;
-    if (!section) return;
+
+    if (!section) return undefined;
 
     const context = gsap.context(() => {
       const reducedMotion = window.matchMedia(
@@ -89,98 +90,122 @@ const FeaturedProjects = () => {
       if (reducedMotion) return;
 
       const headerItems = section.querySelectorAll(
-        ".vara-featured-eyebrow, .vara-featured-heading, .vara-featured-accent, .vara-featured-description"
+        `.${styles.eyebrow}, .${styles.heading}, .${styles.accent}, .${styles.description}`
       );
 
-      gsap.fromTo(
-        headerItems,
-        {
-          y: 30,
-          opacity: 0,
-        },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.85,
-          stagger: 0.13,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: section.querySelector(".vara-featured-header"),
-            start: "top 82%",
-            once: true,
+      const header = section.querySelector(
+        `.${styles.header}`
+      );
+
+      if (headerItems.length && header) {
+        gsap.fromTo(
+          headerItems,
+          {
+            y: 30,
+            opacity: 0,
           },
-        }
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.85,
+            stagger: 0.13,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: header,
+              start: "top 82%",
+              once: true,
+            },
+          }
+        );
+      }
+
+      const cards = section.querySelectorAll(
+        `.${styles.projectCard}`
       );
 
-      const cards = section.querySelectorAll(".vara-project-card");
+      const grid = section.querySelector(
+        `.${styles.projectGrid}`
+      );
 
-      gsap.fromTo(
-        cards,
-        {
-          y: 42,
-          opacity: 0,
-        },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.85,
-          stagger: 0.12,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: section.querySelector(".vara-project-grid"),
-            start: "top 84%",
-            once: true,
+      if (cards.length && grid) {
+        gsap.fromTo(
+          cards,
+          {
+            y: 42,
+            opacity: 0,
           },
-        }
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.85,
+            stagger: 0.12,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: grid,
+              start: "top 84%",
+              once: true,
+            },
+          }
+        );
+      }
+
+      const footer = section.querySelector(
+        `.${styles.footer}`
       );
 
-      gsap.fromTo(
-        section.querySelector(".vara-featured-footer"),
-        {
-          y: 20,
-          opacity: 0,
-        },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.75,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: section.querySelector(".vara-featured-footer"),
-            start: "top 95%",
-            once: true,
+      if (footer) {
+        gsap.fromTo(
+          footer,
+          {
+            y: 20,
+            opacity: 0,
           },
-        }
-      );
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.75,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: footer,
+              start: "top 95%",
+              once: true,
+            },
+          }
+        );
+      }
     }, section);
 
-    return () => context.revert();
+    return () => {
+      context.revert();
+    };
   }, []);
 
   return (
     <section
-      className="vara-featured"
+      className={styles.featured}
       id="featured-projects"
       ref={sectionRef}
     >
-      <div className="vara-featured-container">
-        <div className="vara-featured-header">
-          <div className="vara-featured-heading-wrap">
-            <div className="vara-featured-eyebrow">
+      <div className={styles.container}>
+        {/* SECTION HEADER */}
+
+        <div className={styles.header}>
+          <div className={styles.headingWrap}>
+            <div className={styles.eyebrow}>
               <span>FEATURED PROJECTS</span>
-              <span className="vara-featured-eyebrow-line" />
+              <span className={styles.eyebrowLine} />
             </div>
 
-            <h2 className="vara-featured-heading">
+            <h2 className={styles.heading}>
               Spaces That Reflect
               <br />
               Thoughtful <em>Design.</em>
             </h2>
 
-            <span className="vara-featured-accent" />
+            <span className={styles.accent} />
           </div>
 
-          <div className="vara-featured-description">
+          <div className={styles.description}>
             <p>
               Explore selected residential and commercial design concepts
               from VARA’s portfolio.
@@ -188,51 +213,74 @@ const FeaturedProjects = () => {
           </div>
         </div>
 
-        <div className="vara-project-grid">
-          {projects.map((project) => (
-            <Link
-              to={project.link}
-              key={project.id}
-              className={`vara-project-card ${project.className}`}
-              aria-label={`View ${project.name}`}
-            >
-              <img
-                src={project.image}
-                alt={project.alt}
-                className="vara-project-image"
-                loading="lazy"
-                decoding="async"
-              />
+        {/* PROJECT GRID */}
 
-              <div className="vara-project-overlay" />
+        <div className={styles.projectGrid}>
+          {projects.map((project) => {
+            const cardSize =
+              project.className === "large"
+                ? styles.projectLarge
+                : project.className === "side"
+                  ? styles.projectSide
+                  : styles.projectSmall;
 
-              <span className="vara-project-number">
-                {project.id}
-              </span>
+            return (
+              <Link
+                to={project.link}
+                key={project.id}
+                className={`${styles.projectCard} ${cardSize}`}
+                aria-label={`View ${project.name}`}
+              >
+                <img
+                  src={project.image}
+                  alt={project.alt}
+                  className={styles.projectImage}
+                  loading="lazy"
+                  decoding="async"
+                />
 
-              <div className="vara-project-info">
-                <div className="vara-project-text">
-                  <h3>{project.name}</h3>
-                  <span>{project.category}</span>
-                </div>
+                <div className={styles.projectOverlay} />
 
-                <span className="vara-project-arrow" aria-hidden="true">
-                  <ArrowUpRight strokeWidth={1.5} />
+                <span className={styles.projectNumber}>
+                  {project.id}
                 </span>
-              </div>
-            </Link>
-          ))}
+
+                <div className={styles.projectInfo}>
+                  <div className={styles.projectText}>
+                    <h3>{project.name}</h3>
+                    <span>{project.category}</span>
+                  </div>
+
+                  <span
+                    className={styles.projectArrow}
+                    aria-hidden="true"
+                  >
+                    <ArrowUpRight strokeWidth={1.5} />
+                  </span>
+                </div>
+              </Link>
+            );
+          })}
         </div>
 
-        <div className="vara-featured-footer">
-          <span className="vara-featured-footer-line" />
+        {/* SECTION FOOTER */}
 
-          <Link to="/projects" className="vara-featured-button">
+        <div className={styles.footer}>
+          <span className={styles.footerLine} />
+
+          <Link
+            to="/projects"
+            className={styles.featuredButton}
+          >
             <span>Explore All Projects</span>
-            <ArrowRight size={20} strokeWidth={1.6} />
+
+            <ArrowRight
+              size={20}
+              strokeWidth={1.6}
+            />
           </Link>
 
-          <span className="vara-featured-footer-line" />
+          <span className={styles.footerLine} />
         </div>
       </div>
     </section>

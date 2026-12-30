@@ -3,7 +3,7 @@ import React, { useLayoutEffect, useRef } from "react";
 import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import "./FinalCTA.css";
+import styles from "./FinalCTA.module.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -21,17 +21,17 @@ const FinalCTA = () => {
     if (motionPreference.matches) return;
 
     const ctx = gsap.context(() => {
-      const content = section.querySelector(".vara-cta-content");
-      const eyebrow = section.querySelector(".vara-cta-eyebrow");
-      const heading = section.querySelector(".vara-cta-heading");
-      const headingLine = section.querySelector(".vara-cta-heading-line");
-      const description = section.querySelector(".vara-cta-description");
-      const button = section.querySelector(".vara-cta-button");
+      const content = section.querySelector(`.${styles.content}`);
+      const eyebrow = section.querySelector(`.${styles.eyebrow}`);
+      const heading = section.querySelector(`.${styles.heading}`);
+      const headingLine = section.querySelector(`.${styles.headingLine}`);
+      const description = section.querySelector(`.${styles.description}`);
+      const button = section.querySelector(`.${styles.button}`);
 
-      const arch = section.querySelector(".vara-cta-arch-shape");
-      const frame = section.querySelector(".vara-cta-image-frame");
+      const arch = section.querySelector(`.${styles.archShape}`);
+      const frame = section.querySelector(`.${styles.imageFrame}`);
       const imageWrapper = section.querySelector(
-        ".vara-cta-image-wrapper"
+        `.${styles.imageWrapper}`
       );
 
       const contentItems = [
@@ -40,7 +40,7 @@ const FinalCTA = () => {
         headingLine,
         description,
         button,
-      ];
+      ].filter(Boolean);
 
       gsap.fromTo(
         contentItems,
@@ -62,109 +62,94 @@ const FinalCTA = () => {
         }
       );
 
-      gsap.fromTo(
-        arch,
-        {
-          autoAlpha: 0,
-          x: -35,
-        },
-        {
-          autoAlpha: 1,
-          x: 0,
-          duration: 1.1,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: section,
-            start: "top 78%",
-            once: true,
+      if (arch) {
+        gsap.fromTo(
+          arch,
+          {
+            autoAlpha: 0,
+            x: -35,
           },
-        }
-      );
+          {
+            autoAlpha: 1,
+            x: 0,
+            duration: 1.1,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: section,
+              start: "top 78%",
+              once: true,
+            },
+          }
+        );
+      }
 
-      gsap.fromTo(
-        frame,
-        {
-          autoAlpha: 0,
-          x: 25,
-          y: -15,
-        },
-        {
-          autoAlpha: 1,
-          x: 0,
-          y: 0,
-          duration: 1,
-          delay: 0.15,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: section,
-            start: "top 78%",
-            once: true,
+      if (frame) {
+        gsap.fromTo(
+          frame,
+          {
+            autoAlpha: 0,
+            x: 25,
+            y: -15,
           },
-        }
-      );
+          {
+            autoAlpha: 1,
+            x: 0,
+            y: 0,
+            duration: 1,
+            delay: 0.15,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: section,
+              start: "top 78%",
+              once: true,
+            },
+          }
+        );
+      }
 
-      gsap.fromTo(
-        imageWrapper,
-        {
-          autoAlpha: 0,
-          clipPath: "inset(0 0 100% 0)",
-        },
-        {
-          autoAlpha: 1,
-          clipPath: "inset(0 0 0% 0)",
-          duration: 1.35,
-          ease: "power3.inOut",
-          scrollTrigger: {
-            trigger: section,
-            start: "top 78%",
-            once: true,
+      if (imageWrapper) {
+        gsap.fromTo(
+          imageWrapper,
+          {
+            autoAlpha: 0,
+            clipPath: "inset(0 0 100% 0)",
           },
-        }
-      );
-
-      gsap.fromTo(
-        headingLine,
-        {
-          scaleX: 0,
-          transformOrigin: "left center",
-        },
-        {
-          scaleX: 1,
-          duration: 0.8,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: headingLine,
-            start: "top 90%",
-            once: true,
-          },
-        }
-      );
+          {
+            autoAlpha: 1,
+            clipPath: "inset(0 0 0% 0)",
+            duration: 1.35,
+            ease: "power3.inOut",
+            scrollTrigger: {
+              trigger: section,
+              start: "top 78%",
+              once: true,
+            },
+          }
+        );
+      }
     }, section);
 
     return () => ctx.revert();
   }, []);
 
   return (
-    <section className="vara-final-cta" ref={sectionRef}>
-      <div className="vara-cta-container">
-
-        {/* Left Content */}
-        <div className="vara-cta-content">
-
-          <div className="vara-cta-eyebrow">
+    <section className={styles.finalCta} ref={sectionRef}>
+      <div className={styles.container}>
+        <div className={styles.content}>
+          <div className={styles.eyebrow}>
             <span>LET’S COLLABORATE</span>
-            <span className="vara-cta-eyebrow-line"></span>
+            <span className={styles.eyebrowLine} />
           </div>
 
-          <h2 className="vara-cta-heading">
+          <h2 className={styles.heading}>
             Have a Space
             <br />
             in <span>Mind?</span>
           </h2>
 
-          <div className="vara-cta-heading-line"></div>
+          <div className={styles.headingLine} />
 
-          <p className="vara-cta-description">
+          <p className={styles.description}>
             Whether it’s a home, workspace or a larger development,
             we’d be glad to understand your vision and explore
             how VARA can bring it to life.
@@ -174,43 +159,38 @@ const FinalCTA = () => {
             href="https://wa.me/919585051952"
             target="_blank"
             rel="noopener noreferrer"
-            className="vara-cta-button"
+            className={styles.button}
             aria-label="Discuss your project with VARA on WhatsApp"
           >
-            <MessageCircle className="vara-cta-whatsapp-icon" />
+            <MessageCircle className={styles.whatsappIcon} />
 
             <span>Discuss Your Project</span>
 
-            <ArrowUpRight className="vara-cta-arrow" />
+            <ArrowUpRight className={styles.arrow} />
           </a>
-
         </div>
 
-        {/* Right Image */}
-        <div className="vara-cta-visual">
+        <div className={styles.visual}>
+          <div
+            className={styles.archShape}
+            aria-hidden="true"
+          />
 
           <div
-            className="vara-cta-arch-shape"
+            className={styles.imageFrame}
             aria-hidden="true"
-          ></div>
+          />
 
-          <div
-            className="vara-cta-image-frame"
-            aria-hidden="true"
-          ></div>
-
-          <div className="vara-cta-image-wrapper">
+          <div className={styles.imageWrapper}>
             <img
               src="/images/vara-final-cta.png"
               alt="Contemporary architectural residence designed with natural materials"
-              className="vara-cta-image"
+              className={styles.image}
               loading="lazy"
               decoding="async"
             />
           </div>
-
         </div>
-
       </div>
     </section>
   );

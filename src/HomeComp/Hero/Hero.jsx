@@ -6,14 +6,17 @@ import React, {
   useRef,
   useState,
 } from "react";
+
 import { Link } from "react-router-dom";
+
 import {
   ArrowRight,
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
+
 import { gsap } from "gsap";
-import "./Hero.css";
+import styles from "./Hero.module.css";
 
 const slides = [
   {
@@ -48,7 +51,6 @@ const Hero = () => {
   const [activeSlide, setActiveSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
-  const heroRef = useRef(null);
   const contentRef = useRef(null);
   const videoRef = useRef(null);
   const autoplayRef = useRef(null);
@@ -56,6 +58,7 @@ const Hero = () => {
 
   const currentSlide = slides[activeSlide];
 
+  // Slide navigation
   const nextSlide = useCallback(() => {
     setActiveSlide((previous) => (previous + 1) % slides.length);
   }, []);
@@ -70,7 +73,7 @@ const Hero = () => {
     setActiveSlide(index);
   }, []);
 
-  // Background video playback and accessibility.
+  // Background video playback and accessibility
   useEffect(() => {
     const video = videoRef.current;
 
@@ -85,9 +88,7 @@ const Hero = () => {
         video.pause();
         video.currentTime = 0;
       } else if (!document.hidden) {
-        video.play().catch(() => {
-          // Browser autoplay restrictions are handled gracefully.
-        });
+        video.play().catch(() => {});
       }
     };
 
@@ -126,7 +127,7 @@ const Hero = () => {
     };
   }, []);
 
-  // Text slide autoplay.
+  // Automatic slide change
   useEffect(() => {
     if (isPaused) return undefined;
 
@@ -139,36 +140,45 @@ const Hero = () => {
     };
   }, [isPaused, activeSlide]);
 
-  // Entrance and slide-change animations.
+  // GSAP entrance and slide animations
   useLayoutEffect(() => {
     if (!contentRef.current) return undefined;
 
     const context = gsap.context(() => {
-      const eyebrow = contentRef.current.querySelector(
-        ".vara-hero-eyebrow"
+      const content = contentRef.current;
+
+      const eyebrow = content.querySelector(
+        `.${styles.eyebrow}`
       );
 
-      const headingLines = contentRef.current.querySelectorAll(
-        ".vara-hero-heading-line"
+      const headingLines = content.querySelectorAll(
+        `.${styles.headingLine}`
       );
 
-      const description = contentRef.current.querySelector(
-        ".vara-hero-description"
+      const description = content.querySelector(
+        `.${styles.description}`
       );
 
-      const actions = contentRef.current.querySelectorAll(
-        ".vara-hero-actions .vara-btn"
+      const actions = content.querySelectorAll(
+        `.${styles.actions} .${styles.button}`
       );
+
+      const elements = [
+        eyebrow,
+        ...headingLines,
+        description,
+        ...actions,
+      ].filter(Boolean);
 
       const reduceMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
       ).matches;
 
       if (reduceMotion) {
-        gsap.set(
-          [eyebrow, ...headingLines, description, ...actions],
-          { clearProps: "all" }
-        );
+        gsap.set(elements, {
+          clearProps: "all",
+        });
+
         return;
       }
 
@@ -181,44 +191,67 @@ const Hero = () => {
       timeline
         .fromTo(
           eyebrow,
-          { autoAlpha: 0, y: 18 },
-          { autoAlpha: 1, y: 0, duration: 0.65 }
-        )
-        .fromTo(
-          headingLines,
-          { autoAlpha: 0, y: 42, rotateX: -12 },
+          {
+            autoAlpha: 0,
+            y: 12,
+          },
           {
             autoAlpha: 1,
             y: 0,
-            rotateX: 0,
-            duration: 0.85,
-            stagger: 0.13,
+            duration: 0.55,
+            clearProps: "transform",
+          }
+        )
+        .fromTo(
+          headingLines,
+          {
+            autoAlpha: 0,
+            y: 24,
+          },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.7,
+            stagger: 0.12,
+            clearProps: "transform",
+          },
+          "-=0.25"
+        )
+        .fromTo(
+          description,
+          {
+            autoAlpha: 0,
+            y: 15,
+          },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.55,
+            clearProps: "transform",
           },
           "-=0.3"
         )
         .fromTo(
-          description,
-          { autoAlpha: 0, y: 22 },
-          { autoAlpha: 1, y: 0, duration: 0.7 },
-          "-=0.4"
-        )
-        .fromTo(
           actions,
-          { autoAlpha: 0, y: 18 },
+          {
+            autoAlpha: 0,
+            y: 12,
+          },
           {
             autoAlpha: 1,
             y: 0,
-            duration: 0.65,
-            stagger: 0.12,
+            duration: 0.5,
+            stagger: 0.1,
+            clearProps: "transform",
           },
-          "-=0.35"
+          "-=0.25"
         );
     }, contentRef);
 
     return () => context.revert();
   }, [activeSlide]);
 
-  // Pause text autoplay when browser tab is hidden.
+  // Pause autoplay when browser tab is hidden
   useEffect(() => {
     const handleVisibility = () => {
       setIsPaused(document.hidden);
@@ -237,13 +270,13 @@ const Hero = () => {
     };
   }, []);
 
-  // Keyboard navigation.
+  // Keyboard navigation
   const handleKeyDown = (event) => {
     if (event.key === "ArrowRight") nextSlide();
     if (event.key === "ArrowLeft") prevSlide();
   };
 
-  // Touch swipe navigation.
+  // Touch swipe navigation
   const handleTouchStart = (event) => {
     touchStartX.current = event.touches[0].clientX;
   };
@@ -263,8 +296,7 @@ const Hero = () => {
 
   return (
     <section
-      ref={heroRef}
-      className="vara-hero"
+      className={styles.hero}
       id="top"
       aria-label="VARA introduction"
       aria-roledescription="carousel"
@@ -281,10 +313,10 @@ const Hero = () => {
       onTouchEnd={handleTouchEnd}
     >
       {/* Cinematic Background Video */}
-      <div className="vara-hero-background" aria-hidden="true">
+      <div className={styles.background} aria-hidden="true">
         <video
           ref={videoRef}
-          className="vara-hero-video"
+          className={styles.video}
           autoPlay
           muted
           loop
@@ -301,58 +333,75 @@ const Hero = () => {
       </div>
 
       {/* Background Overlays */}
-      <div className="vara-hero-overlay" aria-hidden="true" />
-      <div className="vara-hero-grain" aria-hidden="true" />
+      <div
+        className={styles.overlay}
+        aria-hidden="true"
+      />
+
+      <div
+        className={styles.grain}
+        aria-hidden="true"
+      />
 
       {/* Main Content */}
-      <div className="vara-hero-container">
+      <div className={styles.container}>
         <div
-          className="vara-hero-content"
+          className={styles.content}
           ref={contentRef}
-          key={currentSlide.id}
           aria-live="polite"
           aria-atomic="true"
         >
-          <div className="vara-hero-eyebrow">
+          <div className={styles.eyebrow}>
             <span>{currentSlide.eyebrow}</span>
           </div>
 
-          <h1 className="vara-hero-heading">
-            <span className="vara-hero-heading-line">
+          <h1 className={styles.heading}>
+            <span className={styles.headingLine}>
               {currentSlide.title}
             </span>
 
-            <span className="vara-hero-heading-line vara-hero-highlight">
+            <span
+              className={`${styles.headingLine} ${styles.highlight}`}
+            >
               {currentSlide.highlight}
             </span>
           </h1>
 
-          <p className="vara-hero-description">
+          <p className={styles.description}>
             {currentSlide.description}
           </p>
 
-          <div className="vara-hero-actions">
-            <Link to="/projects" className="vara-btn vara-btn-primary">
+          <div className={styles.actions}>
+            <Link
+              to="/projects"
+              className={`${styles.button} ${styles.primaryButton}`}
+            >
               <span>Explore Our Projects</span>
-              <ArrowRight aria-hidden="true" size={19} />
+              <ArrowRight
+                aria-hidden="true"
+                size={19}
+              />
             </Link>
 
             <a
               href="https://wa.me/919585051952"
               target="_blank"
               rel="noopener noreferrer"
-              className="vara-btn vara-btn-outline"
+              className={`${styles.button} ${styles.outlineButton}`}
             >
               <span>Discuss Your Project</span>
-              <ArrowRight aria-hidden="true" size={19} />
+              <ArrowRight
+                aria-hidden="true"
+                size={19}
+              />
             </a>
           </div>
         </div>
 
         {/* Bottom Navigation */}
-        <div className="vara-hero-bottom">
+        <div className={styles.bottom}>
           <div
-            className="vara-hero-pagination"
+            className={styles.pagination}
             role="group"
             aria-label="Choose hero slide"
           >
@@ -360,20 +409,22 @@ const Hero = () => {
               <button
                 key={slide.id}
                 type="button"
-                className={`vara-slide-number ${
-                  activeSlide === index ? "active" : ""
+                className={`${styles.slideNumber} ${
+                  activeSlide === index
+                    ? styles.slideActive
+                    : ""
                 }`}
                 onClick={() => goToSlide(index)}
                 aria-label={`Go to slide ${index + 1}`}
                 aria-pressed={activeSlide === index}
               >
                 <span>0{index + 1}</span>
-                <span className="vara-slide-progress" />
+                <span className={styles.slideProgress} />
               </button>
             ))}
           </div>
 
-          <div className="vara-hero-arrows">
+          <div className={styles.arrows}>
             <button
               type="button"
               onClick={prevSlide}
@@ -392,9 +443,6 @@ const Hero = () => {
           </div>
         </div>
       </div>
-
-      {/* Scroll Indicator */}
-      
     </section>
   );
 };
