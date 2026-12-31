@@ -4,7 +4,9 @@ import {
   Menu,
   X,
   ArrowUpRight,
+  LogIn,
 } from "lucide-react";
+
 import {
   Link,
   NavLink,
@@ -60,7 +62,6 @@ const Navbar = () => {
       <div className="vara-nav-container">
 
         {/* Logo */}
-
         <Link
           to="/"
           className="vara-brand"
@@ -74,13 +75,10 @@ const Navbar = () => {
           />
         </Link>
 
-        {/* Desktop and Mobile Navigation */}
-
+        {/* Navigation */}
         <nav
           id="vara-navigation"
-          className={`vara-nav-links ${
-            menuOpen ? "active" : ""
-          }`}
+          className={`vara-nav-links ${menuOpen ? "active" : ""}`}
           aria-label="Main Navigation"
         >
           {navLinks.map((link) => (
@@ -101,8 +99,17 @@ const Navbar = () => {
             </NavLink>
           ))}
 
-          {/* Mobile CTA */}
+          {/* Mobile Login */}
+          <Link
+            to="/login"
+            className="vara-mobile-login"
+            onClick={closeMenu}
+          >
+            <LogIn size={17} />
+            Login
+          </Link>
 
+          {/* Mobile CTA */}
           <Link
             to="/discuss-project"
             className="vara-mobile-cta"
@@ -113,19 +120,30 @@ const Navbar = () => {
           </Link>
         </nav>
 
-        {/* Desktop CTA */}
+        {/* Desktop Actions */}
+        <div className="vara-nav-actions">
 
-        <Link
-          to="/discuss-project"
-          className="vara-nav-cta"
-          onClick={closeMenu}
-        >
-          Discuss Your Project
-          <ArrowUpRight size={17} />
-        </Link>
+          <Link
+            to="/login"
+            className="vara-login-btn"
+            onClick={closeMenu}
+          >
+            <LogIn size={16} />
+            Login
+          </Link>
 
-        {/* Mobile Menu Toggle */}
+          <Link
+            to="/discuss-project"
+            className="vara-nav-cta"
+            onClick={closeMenu}
+          >
+            Discuss Your Project
+            <ArrowUpRight size={17} />
+          </Link>
 
+        </div>
+
+        {/* Mobile Toggle */}
         <button
           type="button"
           className="vara-menu-toggle"
@@ -134,11 +152,7 @@ const Navbar = () => {
           aria-expanded={menuOpen}
           aria-controls="vara-navigation"
         >
-          {menuOpen ? (
-            <X size={26} />
-          ) : (
-            <Menu size={26} />
-          )}
+          {menuOpen ? <X size={26} /> : <Menu size={26} />}
         </button>
 
       </div>

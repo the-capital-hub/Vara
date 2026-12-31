@@ -386,3 +386,74 @@
     transition: none !important;
   }
 }
+
+
+/* Navbar Actions */
+
+.vara-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Login Button */
+
+.vara-login-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 43px;
+  padding: 0 17px;
+  border: 1px solid var(--vara-brass, #a47d49);
+  border-radius: 5px;
+  color: var(--vara-charcoal, #241e19);
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.vara-login-btn:hover {
+  color: #fff;
+  background: var(--vara-charcoal, #241e19);
+  border-color: var(--vara-charcoal, #241e19);
+}
+
+/* Mobile Login */
+
+.vara-mobile-login {
+  display: none;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .vara-nav-actions {
+    display: none;
+  }
+
+  .vara-mobile-login {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 45px;
+    margin-top: 15px;
+    padding: 0 18px;
+    border: 1px solid var(--vara-brass, #a47d49);
+    border-radius: 5px;
+    color: var(--vara-charcoal, #241e19);
+    background: transparent;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .vara-mobile-login:hover {
+    color: #fff;
+    background: var(--vara-charcoal, #241e19);
+  }
+}
+

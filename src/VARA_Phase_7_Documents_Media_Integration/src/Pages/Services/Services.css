@@ -1,0 +1,779 @@
+
+/* =====================================
+   VARA SERVICES PAGE
+===================================== */
+
+.vara-services-page {
+  width: 100%;
+  overflow: hidden;
+  color: #241e19;
+  background: #faf6ef;
+}
+
+.vara-services-page,
+.vara-services-page * {
+  box-sizing: border-box;
+}
+
+.vara-services-page a {
+  text-decoration: none;
+}
+
+/* =====================================
+   HERO SECTION
+===================================== */
+
+.vara-services-hero {
+  position: relative;
+  min-height: 440px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  color: #fff;
+  background: #211d19;
+}
+
+.vara-services-hero-image {
+  position: absolute;
+  inset: 0;
+  background-image: url("/images/vara/residential-architecture.jpg");
+  background-position: center 48%;
+  background-size: cover;
+  animation: varaHeroZoom 1.4s ease both;
+}
+
+.vara-services-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(24, 21, 18, 0.97) 0%,
+      rgba(24, 21, 18, 0.9) 32%,
+      rgba(24, 21, 18, 0.35) 59%,
+      rgba(24, 21, 18, 0.03) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(24, 21, 18, 0.18),
+      transparent 45%
+    );
+}
+
+.vara-services-hero-content {
+  position: relative;
+  z-index: 2;
+  width: 88%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 105px 0 35px;
+  animation: varaServicesReveal 0.9s ease both;
+}
+
+.vara-services-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 17px;
+  color: #f1e9dc;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.vara-services-eyebrow-line {
+  width: 35px;
+  height: 1px;
+  background: #bd914d;
+  flex-shrink: 0;
+}
+
+.vara-services-hero-content h1 {
+  max-width: 570px;
+  margin: 0;
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: clamp(48px, 5vw, 69px);
+  font-weight: 500;
+  line-height: 0.99;
+  letter-spacing: -1.8px;
+}
+
+.vara-services-hero-content > p {
+  max-width: 390px;
+  margin: 19px 0 0;
+  color: rgba(255, 255, 255, 0.87);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.vara-services-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  margin-top: 20px;
+}
+
+.vara-services-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 43px;
+  padding: 0 18px;
+  color: #211d19;
+  background: #eab953;
+  border: 1px solid #eab953;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.35s ease;
+}
+
+.vara-services-primary-btn span {
+  font-size: 19px;
+  transition: transform 0.3s ease;
+}
+
+.vara-services-primary-btn:hover {
+  color: #fff;
+  background: transparent;
+  border-color: #eab953;
+}
+
+.vara-services-primary-btn:hover span {
+  transform: translate(3px, -3px);
+}
+
+.vara-services-approach-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.vara-services-play-icon {
+  width: 35px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d8b16c;
+  border-radius: 50%;
+  color: #eab953;
+  font-size: 12px;
+  transition: all 0.3s ease;
+}
+
+.vara-services-approach-link:hover .vara-services-play-icon {
+  color: #211d19;
+  background: #eab953;
+}
+
+/* =====================================
+   HIGHLIGHT STRIP
+===================================== */
+
+.vara-services-highlights {
+  position: relative;
+  background: #f2e8d9;
+  border-bottom: 1px solid rgba(164, 125, 73, 0.13);
+}
+
+.vara-services-highlights-inner {
+  width: 88%;
+  max-width: 1400px;
+  min-height: 78px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+}
+
+.vara-services-highlight {
+  min-width: 0;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 0 20px;
+}
+
+.vara-services-highlight + .vara-services-highlight {
+  border-left: 1px solid rgba(164, 125, 73, 0.55);
+}
+
+.vara-services-highlight-icon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  color: #956b32;
+}
+
+.vara-services-highlight-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.vara-services-highlight-copy h3 {
+  margin: 0 0 4px;
+  color: #29231e;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.vara-services-highlight-copy p {
+  margin: 0;
+  color: #514940;
+  font-family: var(--font-body);
+  font-size: 12px;
+}
+
+/* =====================================
+   SERVICES INTRODUCTION
+===================================== */
+
+.vara-services-list-section {
+  position: relative;
+  padding: 40px 3% 35px;
+  background:
+    radial-gradient(
+      ellipse at 98% 20%,
+      rgba(198, 179, 157, 0.12),
+      transparent 30%
+    ),
+    #faf6ef;
+}
+
+.vara-services-section-heading {
+  width: 86%;
+  max-width: 1300px;
+  margin: 0 auto 32px;
+  display: grid;
+  grid-template-columns: 0.75fr 1.25fr;
+  align-items: start;
+  gap: 45px;
+}
+
+.vara-services-eyebrow.dark {
+  margin-bottom: 17px;
+  color: #28231e;
+}
+
+.vara-services-eyebrow.dark .vara-services-eyebrow-line {
+  order: -1;
+}
+
+.vara-services-heading-title h2 {
+  margin: 0;
+  color: #29231e;
+  font-family: var(--font-heading);
+  font-size: clamp(48px, 5vw, 65px);
+  font-weight: 500;
+  line-height: 0.91;
+  letter-spacing: -1.5px;
+}
+
+.vara-services-heading-description {
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  padding-left: 30px;
+  border-left: 1px solid rgba(164, 125, 73, 0.65);
+}
+
+.vara-services-heading-description p {
+  max-width: 530px;
+  margin: 0;
+  color: #665c51;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* =====================================
+   SERVICE GRID
+===================================== */
+
+.vara-services-grid {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 267px;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.vara-service-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: #302a23;
+}
+
+.vara-service-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.vara-service-card-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.vara-service-card:hover .vara-service-card-image {
+  transform: scale(1.06);
+}
+
+.vara-service-card-overlay {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    rgba(25, 22, 19, 0.97) 0%,
+    rgba(25, 22, 19, 0.85) 23%,
+    rgba(25, 22, 19, 0.27) 65%,
+    rgba(25, 22, 19, 0.02) 100%
+  );
+}
+
+.vara-service-card-content {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px;
+  color: #fff;
+}
+
+.vara-service-card-number {
+  width: fit-content;
+  color: rgba(255, 255, 255, 0.9);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+.vara-service-card-bottom {
+  position: relative;
+  padding-right: 38px;
+}
+
+.vara-service-card-bottom h3 {
+  max-width: 260px;
+  margin: 0 0 10px;
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: clamp(22px, 2vw, 27px);
+  font-weight: 500;
+  line-height: 1.03;
+}
+
+.vara-service-card-bottom p {
+  max-width: 300px;
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.91);
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.vara-service-card-link {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  font-size: 20px;
+  transition: all 0.35s ease;
+}
+
+.vara-service-card-link:hover {
+  color: #211d19;
+  background: #eab953;
+  border-color: #eab953;
+  transform: rotate(45deg);
+}
+
+/* =====================================
+   CLOSING CTA
+===================================== */
+
+.vara-services-cta {
+  position: relative;
+  min-height: 255px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  color: #fff;
+  background: #211d19;
+}
+
+.vara-services-cta-image {
+  position: absolute;
+  inset: 0;
+  background-image: url("/images/vara/residential-architecture.jpg");
+  background-size: cover;
+  background-position: center 55%;
+}
+
+.vara-services-cta-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(24, 21, 18, 0.97) 0%,
+    rgba(24, 21, 18, 0.91) 37%,
+    rgba(24, 21, 18, 0.55) 64%,
+    rgba(24, 21, 18, 0.1) 100%
+  );
+}
+
+.vara-services-cta-content {
+  position: relative;
+  z-index: 2;
+  width: 87%;
+  max-width: 1350px;
+  margin: 0 auto;
+  padding: 35px 0;
+}
+
+.vara-services-cta-copy {
+  max-width: 430px;
+}
+
+.vara-services-cta-copy h2 {
+  margin: 0 0 15px;
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: clamp(39px, 4vw, 52px);
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.02;
+}
+
+.vara-services-cta-copy p {
+  max-width: 370px;
+  margin: 0 0 17px;
+  color: rgba(255, 255, 255, 0.85);
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+/* =====================================
+   LARGE TABLET
+   Keep 3 columns until 800px
+===================================== */
+
+@media (max-width: 1100px) and (min-width: 801px) {
+  .vara-services-hero-content {
+    width: 90%;
+  }
+
+  .vara-services-section-heading {
+    width: 92%;
+    gap: 25px;
+  }
+
+  .vara-services-grid {
+    grid-auto-rows: 245px;
+    gap: 10px;
+  }
+
+  .vara-service-card-content {
+    padding: 15px;
+  }
+
+  .vara-service-card-bottom {
+    padding-right: 30px;
+  }
+
+  .vara-service-card-bottom h3 {
+    font-size: 23px;
+  }
+
+  .vara-service-card-bottom p {
+    font-size: 12px;
+  }
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 800px) and (min-width: 601px) {
+  .vara-services-hero {
+    min-height: 430px;
+  }
+
+  .vara-services-highlights-inner {
+    width: 96%;
+  }
+
+  .vara-services-highlight {
+    gap: 10px;
+    padding: 0 10px;
+  }
+
+  .vara-services-highlight-icon {
+    width: 35px;
+    height: 35px;
+  }
+
+  .vara-services-highlight-copy h3 {
+    font-size: 12px;
+  }
+
+  .vara-services-highlight-copy p {
+    font-size: 12px;
+  }
+
+  .vara-services-section-heading {
+    width: 92%;
+  }
+
+  .vara-services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 280px;
+    gap: 14px;
+  }
+
+  .vara-service-card-content {
+    padding: 18px;
+  }
+
+  .vara-service-card-bottom h3 {
+    font-size: 25px;
+  }
+
+  .vara-services-cta-content {
+    width: 90%;
+  }
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 600px) {
+  .vara-services-hero {
+    min-height: 570px;
+    align-items: flex-end;
+  }
+
+  .vara-services-hero-image {
+    background-position: 65% center;
+  }
+
+  .vara-services-hero-overlay {
+    background: linear-gradient(
+      0deg,
+      rgba(24, 21, 18, 0.97) 0%,
+      rgba(24, 21, 18, 0.83) 48%,
+      rgba(24, 21, 18, 0.2) 100%
+    );
+  }
+
+  .vara-services-hero-content {
+    width: 88%;
+    padding: 145px 0 60px;
+  }
+
+  .vara-services-hero-content h1 {
+    font-size: clamp(43px, 10vw, 59px);
+    letter-spacing: -1.5px;
+  }
+
+  .vara-services-hero-content > p {
+    max-width: 350px;
+    font-size: 14px;
+  }
+
+  .vara-services-hero-actions {
+    flex-wrap: wrap;
+    gap: 17px;
+  }
+
+  .vara-services-highlights-inner {
+    grid-template-columns: 1fr;
+    padding: 10px 0;
+  }
+
+  .vara-services-highlight {
+    justify-content: flex-start;
+    min-height: 62px;
+    padding: 8px 6%;
+  }
+
+  .vara-services-highlight + .vara-services-highlight {
+    border-left: none;
+    border-top: 1px solid rgba(164, 125, 73, 0.3);
+  }
+
+  .vara-services-highlight-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .vara-services-list-section {
+    padding: 35px 5% 40px;
+  }
+
+  .vara-services-section-heading {
+    width: 100%;
+    display: block;
+    margin-bottom: 26px;
+  }
+
+  .vara-services-heading-title h2 {
+    font-size: 55px;
+  }
+
+  .vara-services-heading-description {
+    min-height: auto;
+    margin-top: 22px;
+    padding-left: 18px;
+  }
+
+  .vara-services-heading-description p {
+    font-size: 14px;
+  }
+
+  .vara-services-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: 300px;
+    gap: 14px;
+  }
+
+  .vara-service-card-content {
+    padding: 20px;
+  }
+
+  .vara-service-card-bottom h3 {
+    font-size: 29px;
+  }
+
+  .vara-service-card-bottom p {
+    max-width: 330px;
+    font-size: 13px;
+  }
+
+  .vara-services-cta {
+    min-height: 300px;
+  }
+
+  .vara-services-cta-content {
+    width: 88%;
+    padding: 38px 0;
+  }
+
+  .vara-services-cta-copy h2 {
+    font-size: 43px;
+  }
+}
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 380px) {
+  .vara-services-hero-content h1 {
+    font-size: 41px;
+  }
+
+  .vara-services-hero-actions {
+    gap: 13px;
+  }
+
+  .vara-services-primary-btn {
+    padding: 0 13px;
+    font-size: 12px;
+  }
+
+  .vara-services-grid {
+    grid-auto-rows: 285px;
+  }
+
+  .vara-service-card-bottom h3 {
+    font-size: 25px;
+  }
+}
+
+/* =====================================
+   ANIMATIONS
+===================================== */
+
+@keyframes varaHeroZoom {
+  from {
+    transform: scale(1.08);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes varaServicesReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =====================================
+   ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .vara-services-page *,
+  .vara-services-page *::before,
+  .vara-services-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

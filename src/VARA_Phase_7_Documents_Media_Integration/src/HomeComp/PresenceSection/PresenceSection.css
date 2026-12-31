@@ -1,0 +1,450 @@
+
+/* =========================================
+   VARA PRESENCE SECTION
+   Premium Architectural Editorial
+========================================= */
+
+.vara-presence {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 65px 0 55px;
+  background: #efe8da;
+  color: #241e19;
+}
+
+.vara-presence-container {
+  width: min(94%, 1500px);
+  margin: 0 auto;
+}
+
+/* MAIN EDITORIAL LAYOUT */
+
+.vara-presence-main {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.9fr 1.3fr;
+  align-items: center;
+  gap: 35px;
+  min-height: 475px;
+}
+
+/* TEXT CONTENT */
+
+.vara-presence-content {
+  position: relative;
+  z-index: 2;
+  padding: 15px 0;
+}
+
+.vara-presence-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.vara-presence-eyebrow span:first-child {
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #241e19;
+}
+
+.vara-presence-eyebrow-line {
+  width: 75px;
+  height: 1px;
+  background: #a47d49;
+  transform-origin: left center;
+}
+
+.vara-presence-heading {
+  margin: 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(43px, 4.5vw, 68px);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -1.5px;
+  color: #241e19;
+}
+
+.vara-presence-heading em {
+  color: #a47d49;
+  font-weight: 500;
+}
+
+.vara-presence-accent {
+  display: block;
+  width: 65px;
+  height: 3px;
+  margin-top: 23px;
+  background: #a47d49;
+  transform-origin: left center;
+}
+
+.vara-presence-description {
+  max-width: 490px;
+  margin: 27px 0 0;
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.85;
+  color: #51473e;
+}
+
+/* MAIN ARCHITECTURAL IMAGE */
+
+.vara-presence-visual {
+  position: relative;
+  width: 100%;
+  height: 475px;
+  overflow: hidden;
+  background: #c6b39d;
+  isolation: isolate;
+}
+
+.vara-presence-visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform-origin: center;
+  transition: transform 1000ms cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+.vara-presence-visual:hover img {
+  transform: scale(1.035);
+}
+
+.vara-presence-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(36, 30, 25, 0.02) 50%,
+    rgba(36, 30, 25, 0.4) 100%
+  );
+  pointer-events: none;
+}
+
+.vara-presence-image-label {
+  position: absolute;
+  z-index: 2;
+  bottom: 20px;
+  left: 22px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  color: #ffffff;
+}
+
+/* LOCATION GRID */
+
+.vara-presence-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 27px;
+}
+
+/* LOCATION CARD */
+
+.vara-location-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 245px;
+  padding: 22px 15px 20px;
+  overflow: hidden;
+  border: 1px solid rgba(164, 125, 73, 0.45);
+  background: rgba(255, 255, 255, 0.22);
+  transition:
+    background 400ms ease,
+    border-color 400ms ease,
+    transform 400ms ease,
+    box-shadow 400ms ease;
+}
+
+.vara-location-card:hover {
+  transform: translateY(-5px);
+  border-color: #a47d49;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 12px 28px rgba(36, 30, 25, 0.06);
+}
+
+.vara-location-number {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: 2;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: #a47d49;
+  transition: color 350ms ease;
+}
+
+.vara-location-card:hover .vara-location-number {
+  color: #80603a;
+}
+
+/* ARCHITECTURAL SKETCH IMAGES */
+
+.vara-location-illustration {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 115px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(164, 125, 73, 0.28);
+}
+
+.vara-location-illustration img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  mix-blend-mode: multiply;
+  transform-origin: center;
+  transition: transform 700ms cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+.vara-location-card:hover .vara-location-illustration img {
+  transform: scale(1.05);
+}
+
+/* LOCATION NAME */
+
+.vara-location-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.vara-location-name svg {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  color: #a47d49;
+  transition:
+    transform 350ms ease,
+    color 350ms ease;
+}
+
+.vara-location-card:hover .vara-location-name svg {
+  transform: translateY(-3px);
+  color: #80603a;
+}
+
+.vara-location-name h3 {
+  margin: 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(23px, 2.2vw, 32px);
+  font-weight: 600;
+  line-height: 1.1;
+  color: #241e19;
+}
+
+.vara-location-accent {
+  display: block;
+  width: 50px;
+  height: 3px;
+  margin-top: 16px;
+  background: #a47d49;
+  transform-origin: center;
+  transition: width 400ms ease;
+}
+
+.vara-location-card:hover .vara-location-accent {
+  width: 70px;
+}
+
+.vara-location-region {
+  margin-top: 10px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-align: center;
+  text-transform: uppercase;
+  color: #75695d;
+}
+
+/* TABLET RESPONSIVE */
+
+@media (max-width: 1050px) {
+  .vara-presence {
+    padding: 55px 0 45px;
+  }
+
+  .vara-presence-main {
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 25px;
+    min-height: 410px;
+  }
+
+  .vara-presence-visual {
+    height: 410px;
+  }
+
+  .vara-presence-heading {
+    font-size: clamp(39px, 5vw, 55px);
+  }
+
+  .vara-presence-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+  }
+
+  .vara-location-card {
+    min-height: 220px;
+  }
+
+  .vara-location-illustration {
+    height: 110px;
+  }
+
+  .vara-location-name h3 {
+    font-size: 29px;
+  }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 700px) {
+  .vara-presence {
+    padding: 42px 0 35px;
+  }
+
+  .vara-presence-container {
+    width: 90%;
+  }
+
+  .vara-presence-main {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 23px;
+    min-height: auto;
+  }
+
+  .vara-presence-content {
+    padding: 0;
+  }
+
+  .vara-presence-eyebrow {
+    margin-bottom: 17px;
+  }
+
+  .vara-presence-heading {
+    font-size: clamp(40px, 10vw, 55px);
+    line-height: 1;
+    letter-spacing: -1px;
+  }
+
+  .vara-presence-accent {
+    margin-top: 18px;
+  }
+
+  .vara-presence-description {
+    margin-top: 18px;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .vara-presence-visual {
+    height: 300px;
+  }
+
+  .vara-presence-image-label {
+    bottom: 15px;
+    left: 15px;
+    font-size: 12px;
+    letter-spacing: 1.2px;
+  }
+
+  .vara-presence-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .vara-location-card {
+    min-height: 205px;
+    padding: 17px 10px;
+  }
+
+  .vara-location-number {
+    top: 10px;
+    right: 11px;
+  }
+
+  .vara-location-illustration {
+    height: 95px;
+    margin-bottom: 10px;
+  }
+
+  .vara-location-name {
+    gap: 7px;
+  }
+
+  .vara-location-name svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .vara-location-name h3 {
+    font-size: clamp(21px, 5vw, 27px);
+  }
+
+  .vara-location-accent {
+    margin-top: 12px;
+  }
+
+  .vara-location-region {
+    margin-top: 9px;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 360px) {
+  .vara-presence-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vara-location-card {
+    min-height: 195px;
+  }
+
+  .vara-location-illustration {
+    height: 105px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .vara-presence-visual img,
+  .vara-location-card,
+  .vara-location-illustration img,
+  .vara-location-name svg,
+  .vara-location-accent {
+    transition: none !important;
+  }
+}
