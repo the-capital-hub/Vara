@@ -1,16 +1,31 @@
-import axios from 'axios';
+
+import axios from "axios";
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api',
+  baseURL:
+    import.meta.env.VITE_API_BASE_URL ||
+    "https://varabackend.onrender.com/api",
+
   withCredentials: true,
-  headers: { 'Content-Type': 'application/json' },
+
+  headers: {
+    "Content-Type": "application/json",
+  },
 });
 
-// Keep this token setter compatible with the existing VARA AuthContext.
+// Compatible with existing VARA AuthContext
 let accessToken = null;
-export const setAccessToken = (token) => { accessToken = token || null; };
+
+export const setAccessToken = (token) => {
+  accessToken = token || null;
+};
+
 api.interceptors.request.use((config) => {
-  if (accessToken) config.headers.Authorization = `Bearer ${accessToken}`;
+  if (accessToken) {
+    config.headers.Authorization = `Bearer ${accessToken}`;
+  }
+
   return config;
 });
+
 export default api;
