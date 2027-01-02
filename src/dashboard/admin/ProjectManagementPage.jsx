@@ -1,82 +1,59 @@
-
-import React, { useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   LayoutDashboard, Users, UserRound, FolderKanban, ListTodo,
   CalendarDays, FileText, Settings, CircleHelp, Bell, Search,
   Plus, Folder, PlayCircle, CircleCheck, PauseCircle, MapPin,
-  Eye, Pencil, MoreVertical, ChevronDown, ChevronLeft,
-  ChevronRight, House, Armchair, Store, Menu, X
+  Eye, Pencil, Trash2, ChevronDown, ChevronLeft, ChevronRight,
+  House, Armchair, Store, Menu, X, RefreshCw
 } from "lucide-react";
+
+import {
+  getProjects,
+  getProjectStats,
+  getProject,
+  createProject,
+  updateProject,
+  updateProjectStatus,
+  deleteProject
+} from "../../api/projectsApi";
+
 import "./ProjectManagementPage.css";
 
-const initialProjects = [
-  {
-    id: 1,
-    name: "Arun Residence",
-    location: "Coimbatore",
-    client: "Arun Kumar",
-    initials: "AK",
-    type: "Residential",
-    progress: 75,
-    team: 5,
-    timeline: "Jan 2025 – Apr 2026",
-    status: "In Progress",
-    image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=400"
-  },
-  {
-    id: 2,
-    name: "Kavitha Residence",
-    location: "Chennai",
-    client: "Kavitha R.",
-    initials: "KR",
-    type: "Interior Design",
-    progress: 90,
-    team: 3,
-    timeline: "Dec 2024 – Feb 2026",
-    status: "In Progress",
-    image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=400"
-  },
-  {
-    id: 3,
-    name: "Easwaran Food Court",
-    location: "Coimbatore",
-    client: "Easwaran R.",
-    initials: "ER",
-    type: "Commercial",
-    progress: 100,
-    team: 2,
-    timeline: "Aug 2024 – Jan 2025",
-    status: "Completed",
-    image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=400"
-  },
-  {
-    id: 4,
-    name: "Sharma Residence",
-    location: "Bengaluru",
-    client: "Sharma V.",
-    initials: "SV",
-    type: "Residential",
-    progress: 35,
-    team: 4,
-    timeline: "Mar 2025 – Sep 2026",
-    status: "On Hold",
-    image: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=400"
-  },
-  {
-    id: 5,
-    name: "Mohanraj Residence",
-    location: "Coimbatore",
-    client: "Mohanraj S.",
-    initials: "MR",
-    type: "Interior Design",
-    progress: 60,
-    team: 4,
-    timeline: "Feb 2025 – Aug 2026",
-    status: "In Progress",
-    image: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=400"
-  }
+const PAGE_SIZE = 10;
+
+const STATUS_OPTIONS = [
+  ["planning", "Planning"],
+  ["not_started", "Not Started"],
+  ["in_progress", "In Progress"],
+  ["on_hold", "On Hold"],
+  ["completed", "Completed"],
+  ["cancelled", "Cancelled"]
 ];
+
+const TYPE_OPTIONS = [
+  ["residential", "Residential"],
+  ["commercial", "Commercial"],
+  ["interior", "Interior"],
+  ["architecture", "Architecture"],
+  ["renovation", "Renovation"],
+  ["other", "Other"]
+];
+
+const emptyForm = {
+  name: "",
+  description: "",
+  projectType: "residential",
+  location: "",
+  address: "",
+  startDate: "",
+  expectedCompletionDate: "",
+  budget: "0",
+  coverImage: "",
+  status: "planning",
+  clientId: null,
+  teamMemberIds: []
+};
 
 const navigation = [
   { label: "Dashboard", icon: LayoutDashboard, path: "/admin" },
@@ -88,95 +65,330 @@ const navigation = [
   { label: "Documents", icon: FileText, path: "/admin/documents" }
 ];
 
-const ProjectManagementPage = () => {
-  const [projects, setProjects] = useState(initialProjects);
-  const [activeTab, setActiveTab] = useState("All Projects");
-  const [search, setSearch] = useState("");
-  const [statusFilter, setStatusFilter] = useState("All Status");
-  const [typeFilter, setTypeFilter] = useState("All Project Type");
-  const [clientFilter, setClientFilter] = useState("All Clients");
-  const [showModal, setShowModal] = useState(false);
-  const [mobileSidebar, setMobileSidebar] = useState(false);
-  const [page, setPage] = useState(1);
-  const [selectedProject, setSelectedProject] = useState(null);
-  const [form, setForm] = useState({
-    name: "",
-    client: "",
-    location: "",
-    type: "Residential"
+const unwrap = (response) =>
+  response?.data?.data ?? response?.data ?? {};
+
+const displayStatus = (value = "") =>
+  STATUS_OPTIONS.find(([key]) => key === value)?.[1] ?? value;
+
+const displayType = (value = "") =>
+  TYPE_OPTIONS.find(([key]) => key === value)?.[1] ?? value;
+
+const dateValue = (value) =>
+  value
+    ? new Date(value).toLocaleDateString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+      })
+    : "Not scheduled";
+
+const dateInput = (value) =>
+  value ? new Date(value).toISOString().slice(0, 10) : "";
+
+const initials = (name = "") =>
+  name.trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join("")
+    .toUpperCase() || "NA";
+
+export default function ProjectManagementPage() {
+  const [projects, setProjects] = useState([]);
+
+  const [stats, setStats] = useState({
+    total: 0,
+    planning: 0,
+    not_started: 0,
+    in_progress: 0,
+    on_hold: 0,
+    completed: 0,
+    cancelled: 0
   });
 
-  const counts = {
-    total: projects.length,
-    active: projects.filter(p => p.status === "In Progress").length,
-    completed: projects.filter(p => p.status === "Completed").length,
-    hold: projects.filter(p => p.status === "On Hold").length
+  const [pagination, setPagination] = useState({
+    page: 1,
+    limit: PAGE_SIZE,
+    total: 0,
+    totalPages: 1
+  });
+
+  const [page, setPage] = useState(1);
+  const [search, setSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState("");
+  const [typeFilter, setTypeFilter] = useState("");
+  const [activeTab, setActiveTab] = useState("all");
+
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+
+  const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+
+  const [mobileSidebar, setMobileSidebar] = useState(false);
+  const [showModal, setShowModal] = useState(false);
+  const [editingId, setEditingId] = useState(null);
+  const [selectedProject, setSelectedProject] = useState(null);
+
+  const [form, setForm] = useState(emptyForm);
+
+  const effectiveStatus =
+    activeTab === "all" ? statusFilter : activeTab;
+
+  // Fetch projects and statistics
+  const loadData = useCallback(async () => {
+    setLoading(true);
+    setError("");
+
+    try {
+      const [projectResponse, statsResponse] = await Promise.all([
+        getProjects({
+          page,
+          limit: PAGE_SIZE,
+          search: search.trim(),
+          status: effectiveStatus || undefined,
+          projectType: typeFilter || undefined
+        }),
+        getProjectStats()
+      ]);
+
+      const projectData = unwrap(projectResponse);
+      const statsData = unwrap(statsResponse);
+
+      setProjects(
+        Array.isArray(projectData.projects)
+          ? projectData.projects
+          : []
+      );
+
+      setPagination(
+        projectData.pagination || {
+          page,
+          limit: PAGE_SIZE,
+          total: 0,
+          totalPages: 1
+        }
+      );
+
+      setStats(statsData || {});
+    } catch (err) {
+      setError(
+        err?.response?.data?.message ||
+        err.message ||
+        "Unable to load projects."
+      );
+    } finally {
+      setLoading(false);
+    }
+  }, [page, search, effectiveStatus, typeFilter]);
+
+  useEffect(() => {
+    loadData();
+  }, [loadData]);
+
+  useEffect(() => {
+    if (!notice) return;
+
+    const timer = setTimeout(() => setNotice(""), 3500);
+
+    return () => clearTimeout(timer);
+  }, [notice]);
+
+  const tabs = useMemo(
+    () => [
+      ["all", "All Projects", stats.total || 0],
+      ["in_progress", "Active", stats.in_progress || 0],
+      ["completed", "Completed", stats.completed || 0],
+      ["on_hold", "On Hold", stats.on_hold || 0]
+    ],
+    [stats]
+  );
+
+  // Open create modal
+  const openCreate = () => {
+    setEditingId(null);
+    setForm(emptyForm);
+    setShowModal(true);
   };
 
-  const filteredProjects = useMemo(() => {
-    return projects.filter(project => {
-      const matchesSearch =
-        `${project.name} ${project.client} ${project.location}`
-          .toLowerCase().includes(search.toLowerCase());
+  // Open edit modal with real project data
+  const openEdit = async (project) => {
+    setSaving(true);
 
-      const matchesStatus =
-        statusFilter === "All Status" || project.status === statusFilter;
+    try {
+      const response = await getProject(project._id);
 
-      const matchesType =
-        typeFilter === "All Project Type" || project.type === typeFilter;
+      const full = unwrap(response).project || project;
 
-      const matchesClient =
-        clientFilter === "All Clients" || project.client === clientFilter;
+      setEditingId(full._id);
 
-      const matchesTab =
-        activeTab === "All Projects" ||
-        (activeTab === "Active" && project.status === "In Progress") ||
-        (activeTab === "Completed" && project.status === "Completed") ||
-        (activeTab === "On Hold" && project.status === "On Hold");
+      setForm({
+        name: full.name || "",
+        description: full.description || "",
+        projectType: full.projectType || "other",
+        location: full.location || "",
+        address: full.address || "",
+        startDate: dateInput(full.startDate),
+        expectedCompletionDate: dateInput(
+          full.expectedCompletionDate
+        ),
+        budget: String(full.budget ?? 0),
+        coverImage: full.coverImage || "",
+        status: full.status || "planning",
+        clientId: full.client?._id || null,
+        teamMemberIds: Array.isArray(full.teamMembers)
+          ? full.teamMembers.map(
+              (member) => member._id || member
+            )
+          : []
+      });
 
-      return matchesSearch && matchesStatus &&
-        matchesType && matchesClient && matchesTab;
-    });
-  }, [projects, search, statusFilter, typeFilter, clientFilter, activeTab]);
+      setShowModal(true);
+    } catch (err) {
+      setError(
+        err?.response?.data?.message ||
+        "Unable to load project details."
+      );
+    } finally {
+      setSaving(false);
+    }
+  };
 
-  const addProject = (e) => {
-    e.preventDefault();
+  // Create and update project
+  const handleSubmit = async (event) => {
+    event.preventDefault();
 
-    const newProject = {
-      id: Date.now(),
-      name: form.name,
-      client: form.client,
-      initials: form.client.slice(0, 2).toUpperCase(),
-      location: form.location,
-      type: form.type,
-      progress: 0,
-      team: 1,
-      timeline: "Not scheduled",
-      status: "In Progress",
-      image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=400"
+    setSaving(true);
+    setError("");
+
+    const payload = {
+      name: form.name.trim(),
+      description: form.description.trim(),
+      projectType: form.projectType,
+      location: form.location.trim(),
+      address: form.address.trim(),
+      startDate: form.startDate || null,
+      expectedCompletionDate:
+        form.expectedCompletionDate || null,
+      budget: Number(form.budget || 0),
+      coverImage: form.coverImage.trim(),
+      status: form.status,
+      clientId: form.clientId || null,
+      teamMemberIds: form.teamMemberIds || []
     };
 
-    setProjects(prev => [newProject, ...prev]);
-    setForm({
-      name: "",
-      client: "",
-      location: "",
-      type: "Residential"
-    });
-    setShowModal(false);
-    setActiveTab("All Projects");
+    try {
+      if (editingId) {
+        await updateProject(editingId, payload);
+      } else {
+        await createProject(payload);
+      }
+
+      setShowModal(false);
+
+      setNotice(
+        editingId
+          ? "Project updated successfully."
+          : "Project created successfully."
+      );
+
+      await loadData();
+    } catch (err) {
+      setError(
+        err?.response?.data?.message ||
+        err.message ||
+        "Unable to save project."
+      );
+    } finally {
+      setSaving(false);
+    }
   };
 
-  const statusClass = status =>
-    status.toLowerCase().replaceAll(" ", "-");
+  // Update project status
+  const handleStatus = async (project, status) => {
+    try {
+      await updateProjectStatus(project._id, status);
+
+      setNotice("Project status updated.");
+
+      await loadData();
+    } catch (err) {
+      setError(
+        err?.response?.data?.message ||
+        "Unable to update status."
+      );
+    }
+  };
+
+  // Delete project
+  const handleDelete = async (project) => {
+    if (
+      !window.confirm(
+        `Delete "${project.name}"? This action cannot be undone.`
+      )
+    ) {
+      return;
+    }
+
+    try {
+      await deleteProject(project._id);
+
+      setNotice("Project deleted successfully.");
+
+      if (projects.length === 1 && page > 1) {
+        setPage((current) => current - 1);
+      } else {
+        await loadData();
+      }
+    } catch (err) {
+      setError(
+        err?.response?.data?.message ||
+        "Unable to delete project."
+      );
+    }
+  };
+
+  const updateForm = (key, value) => {
+    setForm((current) => ({
+      ...current,
+      [key]: value
+    }));
+  };
+
+  const statusClass = (status = "") =>
+    status.replaceAll("_", "-");
+
+  const pageCount = Math.max(
+    1,
+    pagination.totalPages || 1
+  );
+
+  const start = pagination.total
+    ? (page - 1) * PAGE_SIZE + 1
+    : 0;
+
+  const end = Math.min(
+    page * PAGE_SIZE,
+    pagination.total || 0
+  );
 
   return (
     <div className="vara-project-page">
 
-      <aside className={`vpm-sidebar ${mobileSidebar ? "vpm-sidebar-open" : ""}`}>
+      {/* Sidebar */}
+      <aside
+        className={`vpm-sidebar ${
+          mobileSidebar ? "vpm-sidebar-open" : ""
+        }`}
+      >
         <div className="vpm-brand">
           <div className="vpm-logo">VARA</div>
-          <p>ARCHITECTURE&nbsp; INTERIORS<br />& SPATIAL DESIGN</p>
+          <p>
+            ARCHITECTURE&nbsp; INTERIORS
+            <br />
+            & SPATIAL DESIGN
+          </p>
         </div>
 
         <button
@@ -188,14 +400,17 @@ const ProjectManagementPage = () => {
         </button>
 
         <nav className="vpm-navigation">
-          {navigation.map(item => {
+          {navigation.map((item) => {
             const Icon = item.icon;
+
             return (
               <Link
                 key={item.label}
                 to={item.path}
                 onClick={() => setMobileSidebar(false)}
-                className={`vpm-nav-link ${item.label === "Projects" ? "active" : ""}`}
+                className={`vpm-nav-link ${
+                  item.label === "Projects" ? "active" : ""
+                }`}
               >
                 <Icon size={19} />
                 <span>{item.label}</span>
@@ -209,6 +424,7 @@ const ProjectManagementPage = () => {
             <Settings size={19} />
             <span>Settings</span>
           </Link>
+
           <Link to="/admin/help" className="vpm-nav-link">
             <CircleHelp size={19} />
             <span>Help & Support</span>
@@ -218,6 +434,7 @@ const ProjectManagementPage = () => {
         <div className="vpm-sidebar-decoration" />
       </aside>
 
+      {/* Main */}
       <main className="vpm-main">
 
         <header className="vpm-topbar">
@@ -231,21 +448,33 @@ const ProjectManagementPage = () => {
 
           <div className="vpm-global-search">
             <Search size={19} />
-            <input placeholder="Search projects, clients, tasks or documents..." />
+
+            <input
+              value={search}
+              onChange={(event) => {
+                setSearch(event.target.value);
+                setPage(1);
+              }}
+              placeholder="Search projects or locations..."
+            />
           </div>
 
           <div className="vpm-topbar-right">
-            <button className="vpm-notification" aria-label="Notifications">
+            <button
+              className="vpm-notification"
+              aria-label="Notifications"
+            >
               <Bell size={22} />
-              <span />
             </button>
 
             <div className="vpm-user">
-              <div className="vpm-user-avatar">JN</div>
+              <div className="vpm-user-avatar">VA</div>
+
               <div>
-                <strong>Jayant Nayan</strong>
-                <small>Super Admin</small>
+                <strong>VARA Admin</strong>
+                <small>Project Workspace</small>
               </div>
+
               <ChevronDown size={17} />
             </div>
           </div>
@@ -253,135 +482,216 @@ const ProjectManagementPage = () => {
 
         <div className="vpm-content">
 
+          {/* Heading */}
           <section className="vpm-heading">
             <div className="vpm-heading-copy">
-              <div className="vpm-breadcrumb">Admin <span>›</span> Projects</div>
+              <div className="vpm-breadcrumb">
+                Admin <span>›</span> Projects
+              </div>
+
               <h1>Project Management</h1>
-              <p>Plan, track and manage all VARA projects with clarity and control.</p>
+
+              <p>
+                Plan, track and manage all VARA projects
+                with clarity and control.
+              </p>
             </div>
 
             <button
               className="vpm-add-button"
-              onClick={() => setShowModal(true)}
+              onClick={openCreate}
             >
               <Plus size={19} />
               Add Project
             </button>
           </section>
 
+          {notice && (
+            <div className="vpm-alert success">
+              {notice}
+            </div>
+          )}
+
+          {error && (
+            <div className="vpm-alert error">
+              {error}
+
+              <button
+                onClick={() => setError("")}
+                aria-label="Dismiss error"
+              >
+                <X size={16} />
+              </button>
+            </div>
+          )}
+
+          {/* Statistics */}
           <section className="vpm-stats">
 
             <div className="vpm-stat-card">
-              <div className="vpm-stat-icon gold"><Folder /></div>
+              <div className="vpm-stat-icon gold">
+                <Folder />
+              </div>
+
               <div>
-                <h2>{counts.total}</h2>
+                <h2>{stats.total || 0}</h2>
                 <p>Total Projects</p>
               </div>
+
               <div className="vpm-stat-image image-one" />
             </div>
 
             <div className="vpm-stat-card">
-              <div className="vpm-stat-icon green"><PlayCircle /></div>
-              <div>
-                <h2>{counts.active}</h2>
-                <p>In Progress</p>
-                <span className="vpm-growth">↑ Active projects</span>
+              <div className="vpm-stat-icon green">
+                <PlayCircle />
               </div>
+
+              <div>
+                <h2>{stats.in_progress || 0}</h2>
+                <p>In Progress</p>
+                <span className="vpm-growth">
+                  Active projects
+                </span>
+              </div>
+
               <div className="vpm-stat-image image-two" />
             </div>
 
             <div className="vpm-stat-card">
-              <div className="vpm-stat-icon gold"><CircleCheck /></div>
+              <div className="vpm-stat-icon gold">
+                <CircleCheck />
+              </div>
+
               <div>
-                <h2>{counts.completed}</h2>
+                <h2>{stats.completed || 0}</h2>
                 <p>Completed</p>
               </div>
+
               <div className="vpm-stat-image image-three" />
             </div>
 
             <div className="vpm-stat-card">
-              <div className="vpm-stat-icon red"><PauseCircle /></div>
+              <div className="vpm-stat-icon red">
+                <PauseCircle />
+              </div>
+
               <div>
-                <h2>{counts.hold}</h2>
+                <h2>{stats.on_hold || 0}</h2>
                 <p>On Hold</p>
               </div>
+
               <div className="vpm-stat-image image-four" />
             </div>
 
           </section>
 
+          {/* Project list */}
           <section className="vpm-project-section">
 
             <div className="vpm-tabs">
-              {[
-                ["All Projects", counts.total],
-                ["Active", counts.active],
-                ["Completed", counts.completed],
-                ["On Hold", counts.hold]
-              ].map(([label, count]) => (
+              {tabs.map(([key, label, count]) => (
                 <button
-                  key={label}
-                  className={activeTab === label ? "selected" : ""}
-                  onClick={() => setActiveTab(label)}
+                  key={key}
+                  className={
+                    activeTab === key ? "selected" : ""
+                  }
+                  onClick={() => {
+                    setActiveTab(key);
+                    setStatusFilter("");
+                    setPage(1);
+                  }}
                 >
-                  {label === "All Projects" && <FolderKanban size={18} />}
-                  {label === "Active" && <PlayCircle size={18} />}
-                  {label === "Completed" && <CircleCheck size={18} />}
-                  {label === "On Hold" && <PauseCircle size={18} />}
+                  {key === "all" && (
+                    <FolderKanban size={18} />
+                  )}
+
+                  {key === "in_progress" && (
+                    <PlayCircle size={18} />
+                  )}
+
+                  {key === "completed" && (
+                    <CircleCheck size={18} />
+                  )}
+
+                  {key === "on_hold" && (
+                    <PauseCircle size={18} />
+                  )}
+
                   {label} ({count})
                 </button>
               ))}
             </div>
 
+            {/* Filters */}
             <div className="vpm-filters">
+
               <div className="vpm-project-search">
                 <Search size={19} />
+
                 <input
                   value={search}
-                  onChange={e => setSearch(e.target.value)}
-                  placeholder="Search projects by name, client or location..."
+                  onChange={(event) => {
+                    setSearch(event.target.value);
+                    setPage(1);
+                  }}
+                  placeholder="Search projects by name or location..."
                 />
               </div>
 
               <select
                 value={statusFilter}
-                onChange={e => setStatusFilter(e.target.value)}
+                onChange={(event) => {
+                  setStatusFilter(event.target.value);
+                  setActiveTab("all");
+                  setPage(1);
+                }}
               >
-                <option>All Status</option>
-                <option>In Progress</option>
-                <option>Completed</option>
-                <option>On Hold</option>
-              </select>
+                <option value="">All Status</option>
 
-              <select
-                value={clientFilter}
-                onChange={e => setClientFilter(e.target.value)}
-              >
-                <option>All Clients</option>
-                {[...new Set(projects.map(p => p.client))].map(client => (
-                  <option key={client}>{client}</option>
+                {STATUS_OPTIONS.map(([value, label]) => (
+                  <option key={value} value={value}>
+                    {label}
+                  </option>
                 ))}
               </select>
 
               <select
                 value={typeFilter}
-                onChange={e => setTypeFilter(e.target.value)}
+                onChange={(event) => {
+                  setTypeFilter(event.target.value);
+                  setPage(1);
+                }}
               >
-                <option>All Project Type</option>
-                <option>Residential</option>
-                <option>Interior Design</option>
-                <option>Commercial</option>
+                <option value="">All Project Type</option>
+
+                {TYPE_OPTIONS.map(([value, label]) => (
+                  <option key={value} value={value}>
+                    {label}
+                  </option>
+                ))}
               </select>
+
+              <button
+                className="vpm-refresh"
+                onClick={loadData}
+                disabled={loading}
+                title="Refresh projects"
+              >
+                <RefreshCw size={17} />
+              </button>
+
             </div>
 
+            {/* Table */}
             <div className="vpm-table-wrapper">
+
               <table className="vpm-table">
+
                 <thead>
                   <tr>
                     <th>Project</th>
                     <th>Client</th>
                     <th>Type</th>
-                    <th>Progress</th>
                     <th>Team</th>
                     <th>Timeline</th>
                     <th>Status</th>
@@ -390,238 +700,578 @@ const ProjectManagementPage = () => {
                 </thead>
 
                 <tbody>
-                  {filteredProjects.map(project => (
-                    <tr key={project.id}>
-                      <td>
-                        <div className="vpm-project-info">
-                          <img src={project.image} alt={project.name} />
-                          <div>
-                            <strong>{project.name}</strong>
-                            <small><MapPin size={12} /> {project.location}</small>
-                          </div>
-                        </div>
-                      </td>
+                  {!loading &&
+                    projects.map((project) => {
+                      const clientName =
+                        project.client?.name || "Unassigned";
 
-                      <td>
-                        <div className="vpm-client-info">
-                          <span>{project.initials}</span>
-                          {project.client}
-                        </div>
-                      </td>
+                      const team = Array.isArray(
+                        project.teamMembers
+                      )
+                        ? project.teamMembers
+                        : [];
 
-                      <td>
-                        <span className="vpm-type">
-                          {project.type === "Residential" && <House size={15} />}
-                          {project.type === "Interior Design" && <Armchair size={15} />}
-                          {project.type === "Commercial" && <Store size={15} />}
-                          {project.type}
-                        </span>
-                      </td>
+                      return (
+                        <tr key={project._id}>
 
-                      <td>
-                        <div className="vpm-progress">
-                          <strong>{project.progress}%</strong>
-                          <div className="vpm-progress-track">
-                            <span style={{ width: `${project.progress}%` }} />
-                          </div>
-                        </div>
-                      </td>
+                          <td>
+                            <div className="vpm-project-info">
 
-                      <td>
-                        <div className="vpm-team-avatars">
-                          <span>{project.initials}</span>
-                          <span>VA</span>
-                          {project.team > 2 && <small>+{project.team - 2}</small>}
-                        </div>
-                      </td>
+                              {project.coverImage ? (
+                                <img
+                                  src={project.coverImage}
+                                  alt={project.name}
+                                />
+                              ) : (
+                                <div className="vpm-project-placeholder">
+                                  <House size={20} />
+                                </div>
+                              )}
 
-                      <td>
-                        <div className="vpm-timeline">
-                          <CalendarDays size={16} />
-                          {project.timeline}
-                        </div>
-                      </td>
+                              <div>
+                                <strong>{project.name}</strong>
 
-                      <td>
-                        <span className={`vpm-status ${statusClass(project.status)}`}>
-                          <i />
-                          {project.status}
-                        </span>
-                      </td>
+                                <small>
+                                  <MapPin size={12} />
+                                  {project.location ||
+                                    "Location not added"}
+                                </small>
+                              </div>
 
-                      <td>
-                        <div className="vpm-actions">
-                          <button
-                            title="View project"
-                            onClick={() => setSelectedProject(project)}
-                          >
-                            <Eye size={18} />
-                          </button>
-                          <button
-                            title="Edit project"
-                            onClick={() => {
-                              setForm({
-                                name: project.name,
-                                client: project.client,
-                                location: project.location,
-                                type: project.type
-                              });
-                              setSelectedProject(project);
-                            }}
-                          >
-                            <Pencil size={17} />
-                          </button>
-                          <button title="More actions">
-                            <MoreVertical size={18} />
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
+                            </div>
+                          </td>
+
+                          <td>
+                            <div className="vpm-client-info">
+                              <span>{initials(clientName)}</span>
+                              {clientName}
+                            </div>
+                          </td>
+
+                          <td>
+                            <span className="vpm-type">
+                              {project.projectType ===
+                                "residential" && (
+                                <House size={15} />
+                              )}
+
+                              {project.projectType ===
+                                "interior" && (
+                                <Armchair size={15} />
+                              )}
+
+                              {project.projectType ===
+                                "commercial" && (
+                                <Store size={15} />
+                              )}
+
+                              {displayType(project.projectType)}
+                            </span>
+                          </td>
+
+                          <td>
+                            <div className="vpm-team-avatars">
+                              {team.length ? (
+                                team.slice(0, 3).map((member) => (
+                                  <span
+                                    key={member._id || member}
+                                  >
+                                    {initials(
+                                      member.name || "TM"
+                                    )}
+                                  </span>
+                                ))
+                              ) : (
+                                <small>None</small>
+                              )}
+
+                              {team.length > 3 && (
+                                <small>
+                                  +{team.length - 3}
+                                </small>
+                              )}
+                            </div>
+                          </td>
+
+                          <td>
+                            <div className="vpm-timeline">
+                              <CalendarDays size={16} />
+
+                              {dateValue(project.startDate)}
+
+                              <span>to</span>
+
+                              {dateValue(
+                                project.expectedCompletionDate
+                              )}
+                            </div>
+                          </td>
+
+                          <td>
+                            <select
+                              className={`vpm-status-select ${
+                                statusClass(project.status)
+                              }`}
+                              value={project.status}
+                              onChange={(event) =>
+                                handleStatus(
+                                  project,
+                                  event.target.value
+                                )
+                              }
+                              aria-label={`Status for ${project.name}`}
+                            >
+                              {STATUS_OPTIONS.map(
+                                ([value, label]) => (
+                                  <option
+                                    key={value}
+                                    value={value}
+                                  >
+                                    {label}
+                                  </option>
+                                )
+                              )}
+                            </select>
+                          </td>
+
+                          <td>
+                            <div className="vpm-actions">
+
+                              <button
+                                title="View project"
+                                onClick={async () => {
+                                  try {
+                                    const response =
+                                      await getProject(project._id);
+
+                                    setSelectedProject(
+                                      unwrap(response).project ||
+                                      project
+                                    );
+                                  } catch (err) {
+                                    setError(
+                                      err?.response?.data?.message ||
+                                      "Unable to load project."
+                                    );
+                                  }
+                                }}
+                              >
+                                <Eye size={18} />
+                              </button>
+
+                              <button
+                                title="Edit project"
+                                onClick={() => openEdit(project)}
+                              >
+                                <Pencil size={17} />
+                              </button>
+
+                              <button
+                                title="Delete project"
+                                onClick={() => handleDelete(project)}
+                              >
+                                <Trash2 size={17} />
+                              </button>
+
+                            </div>
+                          </td>
+
+                        </tr>
+                      );
+                    })}
                 </tbody>
+
               </table>
 
-              {filteredProjects.length === 0 && (
+              {loading && (
+                <div className="vpm-empty">
+                  Loading projects...
+                </div>
+              )}
+
+              {!loading && projects.length === 0 && (
                 <div className="vpm-empty">
                   <FolderKanban size={30} />
                   <h3>No projects found</h3>
-                  <p>Try changing your search or filters.</p>
+                  <p>
+                    Try changing your search or filters,
+                    or create a project.
+                  </p>
                 </div>
               )}
+
             </div>
 
+            {/* Pagination */}
             <div className="vpm-pagination">
+
               <p>
-                Showing {filteredProjects.length ? 1 : 0} to {filteredProjects.length}
-                {" "}of {filteredProjects.length} projects
+                Showing {start} to {end} of{" "}
+                {pagination.total || 0} projects
               </p>
+
               <div>
-                <button onClick={() => setPage(1)} aria-label="Previous page">
+                <button
+                  disabled={page <= 1 || loading}
+                  onClick={() =>
+                    setPage((current) =>
+                      Math.max(1, current - 1)
+                    )
+                  }
+                  aria-label="Previous page"
+                >
                   <ChevronLeft size={18} />
                 </button>
-                <button className="current">{page}</button>
-                <button onClick={() => setPage(2)}>2</button>
-                <button onClick={() => setPage(3)}>3</button>
-                <button onClick={() => setPage(1)} aria-label="Next page">
+
+                <button className="current">
+                  {page} / {pageCount}
+                </button>
+
+                <button
+                  disabled={page >= pageCount || loading}
+                  onClick={() =>
+                    setPage((current) =>
+                      Math.min(pageCount, current + 1)
+                    )
+                  }
+                  aria-label="Next page"
+                >
                   <ChevronRight size={18} />
                 </button>
               </div>
+
             </div>
 
           </section>
         </div>
       </main>
 
+      {/* Create and Edit Modal */}
       {showModal && (
-        <div className="vpm-modal-overlay" onClick={() => setShowModal(false)}>
+        <div
+          className="vpm-modal-overlay"
+          onClick={() => !saving && setShowModal(false)}
+        >
           <form
-            className="vpm-modal"
-            onSubmit={addProject}
-            onClick={e => e.stopPropagation()}
+            className="vpm-modal vpm-project-form"
+            onSubmit={handleSubmit}
+            onClick={(event) => event.stopPropagation()}
           >
+
             <div className="vpm-modal-heading">
               <div>
                 <span>PROJECT DETAILS</span>
-                <h2>Create New Project</h2>
-                <p>Add a new project to the VARA workspace.</p>
+
+                <h2>
+                  {editingId
+                    ? "Edit Project"
+                    : "Create New Project"}
+                </h2>
+
+                <p>Enter the project information below.</p>
               </div>
-              <button type="button" onClick={() => setShowModal(false)}>
+
+              <button
+                type="button"
+                onClick={() => setShowModal(false)}
+                disabled={saving}
+              >
                 <X />
               </button>
             </div>
 
-            <label>
-              Project Name
-              <input
-                required
-                value={form.name}
-                onChange={e => setForm({ ...form, name: e.target.value })}
-                placeholder="Enter project name"
-              />
-            </label>
+            <div className="vpm-form-grid">
 
-            <label>
-              Client Name
-              <input
-                required
-                value={form.client}
-                onChange={e => setForm({ ...form, client: e.target.value })}
-                placeholder="Enter client name"
-              />
-            </label>
+              <label className="wide">
+                Project Name *
 
-            <label>
-              Project Location
-              <input
-                required
-                value={form.location}
-                onChange={e => setForm({ ...form, location: e.target.value })}
-                placeholder="Enter location"
-              />
-            </label>
+                <input
+                  required
+                  minLength={2}
+                  maxLength={160}
+                  value={form.name}
+                  onChange={(event) =>
+                    updateForm("name", event.target.value)
+                  }
+                  placeholder="Enter project name"
+                />
+              </label>
 
-            <label>
-              Project Type
-              <select
-                value={form.type}
-                onChange={e => setForm({ ...form, type: e.target.value })}
-              >
-                <option>Residential</option>
-                <option>Interior Design</option>
-                <option>Commercial</option>
-              </select>
-            </label>
+              <label>
+                Project Type
+
+                <select
+                  value={form.projectType}
+                  onChange={(event) =>
+                    updateForm(
+                      "projectType",
+                      event.target.value
+                    )
+                  }
+                >
+                  {TYPE_OPTIONS.map(([value, label]) => (
+                    <option key={value} value={value}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label>
+                Status
+
+                <select
+                  value={form.status}
+                  onChange={(event) =>
+                    updateForm("status", event.target.value)
+                  }
+                >
+                  {STATUS_OPTIONS.map(([value, label]) => (
+                    <option key={value} value={value}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label>
+                Location
+
+                <input
+                  maxLength={250}
+                  value={form.location}
+                  onChange={(event) =>
+                    updateForm("location", event.target.value)
+                  }
+                  placeholder="City or area"
+                />
+              </label>
+
+              <label>
+                Budget
+
+                <input
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value={form.budget}
+                  onChange={(event) =>
+                    updateForm("budget", event.target.value)
+                  }
+                />
+              </label>
+
+              <label>
+                Start Date
+
+                <input
+                  type="date"
+                  value={form.startDate}
+                  onChange={(event) =>
+                    updateForm("startDate", event.target.value)
+                  }
+                />
+              </label>
+
+              <label>
+                Expected Completion
+
+                <input
+                  type="date"
+                  min={form.startDate || undefined}
+                  value={form.expectedCompletionDate}
+                  onChange={(event) =>
+                    updateForm(
+                      "expectedCompletionDate",
+                      event.target.value
+                    )
+                  }
+                />
+              </label>
+
+              <label className="wide">
+                Full Address
+
+                <input
+                  maxLength={500}
+                  value={form.address}
+                  onChange={(event) =>
+                    updateForm("address", event.target.value)
+                  }
+                  placeholder="Project address"
+                />
+              </label>
+
+              <label className="wide">
+                Cover Image URL
+
+                <input
+                  type="url"
+                  value={form.coverImage}
+                  onChange={(event) =>
+                    updateForm("coverImage", event.target.value)
+                  }
+                  placeholder="https://..."
+                />
+              </label>
+
+              <label className="wide">
+                Description
+
+                <textarea
+                  maxLength={5000}
+                  rows={4}
+                  value={form.description}
+                  onChange={(event) =>
+                    updateForm(
+                      "description",
+                      event.target.value
+                    )
+                  }
+                  placeholder="Project description"
+                />
+              </label>
+
+            </div>
+
+            <p className="vpm-form-note">
+              Client and team assignment can be added after
+              creating the project. No client or team is
+              assigned by default.
+            </p>
 
             <div className="vpm-modal-actions">
-              <button type="button" onClick={() => setShowModal(false)}>
+              <button
+                type="button"
+                onClick={() => setShowModal(false)}
+                disabled={saving}
+              >
                 Cancel
               </button>
-              <button type="submit">
-                <Plus size={17} /> Create Project
+
+              <button type="submit" disabled={saving}>
+                {saving
+                  ? "Saving..."
+                  : editingId
+                    ? "Save Changes"
+                    : <><Plus size={17} />Create Project</>}
               </button>
             </div>
+
           </form>
         </div>
       )}
 
+      {/* Project Details Modal */}
       {selectedProject && (
-        <div className="vpm-modal-overlay" onClick={() => setSelectedProject(null)}>
-          <div className="vpm-modal vpm-detail-modal" onClick={e => e.stopPropagation()}>
+        <div
+          className="vpm-modal-overlay"
+          onClick={() => setSelectedProject(null)}
+        >
+          <div
+            className="vpm-modal vpm-detail-modal"
+            onClick={(event) => event.stopPropagation()}
+          >
+
             <div className="vpm-modal-heading">
               <div>
                 <span>PROJECT OVERVIEW</span>
+
                 <h2>{selectedProject.name}</h2>
-                <p>{selectedProject.client} · {selectedProject.location}</p>
+
+                <p>
+                  {selectedProject.client?.name ||
+                    "Unassigned"}{" "}
+                  · {selectedProject.location ||
+                    "Location not added"}
+                </p>
               </div>
-              <button onClick={() => setSelectedProject(null)}>
+
+              <button
+                onClick={() => setSelectedProject(null)}
+              >
                 <X />
               </button>
             </div>
-            <img src={selectedProject.image} alt={selectedProject.name} />
+
+            {selectedProject.coverImage && (
+              <img
+                src={selectedProject.coverImage}
+                alt={selectedProject.name}
+              />
+            )}
+
             <div className="vpm-detail-row">
-              <span>Project type</span><strong>{selectedProject.type}</strong>
+              <span>Project type</span>
+              <strong>
+                {displayType(selectedProject.projectType)}
+              </strong>
             </div>
+
             <div className="vpm-detail-row">
-              <span>Progress</span><strong>{selectedProject.progress}%</strong>
+              <span>Description</span>
+              <strong>
+                {selectedProject.description || "Not provided"}
+              </strong>
             </div>
+
             <div className="vpm-detail-row">
-              <span>Team members</span><strong>{selectedProject.team}</strong>
+              <span>Address</span>
+              <strong>
+                {selectedProject.address || "Not provided"}
+              </strong>
             </div>
+
             <div className="vpm-detail-row">
-              <span>Timeline</span><strong>{selectedProject.timeline}</strong>
+              <span>Budget</span>
+              <strong>
+                ₹{Number(
+                  selectedProject.budget || 0
+                ).toLocaleString("en-IN")}
+              </strong>
             </div>
+
             <div className="vpm-detail-row">
-              <span>Status</span><strong>{selectedProject.status}</strong>
+              <span>Start date</span>
+              <strong>
+                {dateValue(selectedProject.startDate)}
+              </strong>
             </div>
-            <button className="vpm-detail-close" onClick={() => setSelectedProject(null)}>
+
+            <div className="vpm-detail-row">
+              <span>Expected completion</span>
+              <strong>
+                {dateValue(
+                  selectedProject.expectedCompletionDate
+                )}
+              </strong>
+            </div>
+
+            <div className="vpm-detail-row">
+              <span>Team members</span>
+              <strong>
+                {selectedProject.teamMembers?.length || 0}
+              </strong>
+            </div>
+
+            <div className="vpm-detail-row">
+              <span>Status</span>
+              <strong>
+                {displayStatus(selectedProject.status)}
+              </strong>
+            </div>
+
+            <button
+              className="vpm-detail-close"
+              onClick={() => setSelectedProject(null)}
+            >
               Close
             </button>
+
           </div>
         </div>
       )}
 
     </div>
   );
-};
-
-export default ProjectManagementPage;
+}

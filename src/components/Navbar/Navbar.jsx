@@ -15,31 +15,45 @@ import {
 
 import "./Navbar.css";
 
+const navLinks = [
+  { name: "Home", href: "/" },
+  { name: "About", href: "/about" },
+  { name: "Services", href: "/services" },
+  { name: "Projects", href: "/projects" },
+  { name: "Contact", href: "/contact" },
+];
+
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
   const location = useLocation();
 
-  const navLinks = [
-    { name: "Home", href: "/" },
-    { name: "About", href: "/about" },
-    { name: "Services", href: "/services" },
-    { name: "Projects", href: "/projects" },
-    { name: "Contact", href: "/contact" },
-  ];
-
-  const closeMenu = () => {
-    setMenuOpen(false);
-  };
+  const closeMenu = () => setMenuOpen(false);
 
   useEffect(() => {
     closeMenu();
   }, [location.pathname]);
 
   useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 35);
+    };
+
+    handleScroll();
+
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
+  useEffect(() => {
     const handleEscape = (event) => {
-      if (event.key === "Escape") {
-        closeMenu();
-      }
+      if (event.key === "Escape") closeMenu();
     };
 
     window.addEventListener("keydown", handleEscape);
@@ -50,18 +64,24 @@ const Navbar = () => {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
+    const previousOverflow = document.body.style.overflow;
+
+    document.body.style.overflow = menuOpen ? "hidden" : previousOverflow;
 
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = previousOverflow;
     };
   }, [menuOpen]);
 
   return (
-    <header className="vara-navbar">
+    <header
+      className={`vara-navbar ${scrolled ? "is-scrolled" : ""} ${
+        menuOpen ? "menu-open" : ""
+      }`}
+    >
       <div className="vara-nav-container">
 
-        {/* Logo */}
+        {/* Brand */}
         <Link
           to="/"
           className="vara-brand"
@@ -105,8 +125,8 @@ const Navbar = () => {
             className="vara-mobile-login"
             onClick={closeMenu}
           >
-            <LogIn size={17} />
-            Login
+            <LogIn size={17} strokeWidth={1.7} />
+            <span>Login</span>
           </Link>
 
           {/* Mobile CTA */}
@@ -115,8 +135,8 @@ const Navbar = () => {
             className="vara-mobile-cta"
             onClick={closeMenu}
           >
-            Discuss Your Project
-            <ArrowUpRight size={17} />
+            <span>Discuss Your Project</span>
+            <ArrowUpRight size={18} />
           </Link>
         </nav>
 
@@ -128,8 +148,8 @@ const Navbar = () => {
             className="vara-login-btn"
             onClick={closeMenu}
           >
-            <LogIn size={16} />
-            Login
+            <LogIn size={16} strokeWidth={1.7} />
+            <span>Login</span>
           </Link>
 
           <Link
@@ -137,8 +157,8 @@ const Navbar = () => {
             className="vara-nav-cta"
             onClick={closeMenu}
           >
-            Discuss Your Project
-            <ArrowUpRight size={17} />
+            <span>Discuss Your Project</span>
+            <ArrowUpRight size={18} />
           </Link>
 
         </div>
@@ -148,11 +168,15 @@ const Navbar = () => {
           type="button"
           className="vara-menu-toggle"
           onClick={() => setMenuOpen((prev) => !prev)}
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
           aria-expanded={menuOpen}
           aria-controls="vara-navigation"
         >
-          {menuOpen ? <X size={26} /> : <Menu size={26} />}
+          {menuOpen ? (
+            <X size={25} strokeWidth={1.5} />
+          ) : (
+            <Menu size={25} strokeWidth={1.5} />
+          )}
         </button>
 
       </div>

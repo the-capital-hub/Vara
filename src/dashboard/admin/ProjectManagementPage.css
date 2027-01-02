@@ -1045,3 +1045,185 @@
     padding: 19px;
   }
 }
+/* Backend connected project management additions */
+
+.vpm-alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  margin: 0 0 12px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+.vpm-alert.success {
+  background: #e8f1e5;
+  color: #315b32;
+  border: 1px solid #c9ddc4;
+}
+
+.vpm-alert.error {
+  background: #fae9e5;
+  color: #8b3026;
+  border: 1px solid #eac8c0;
+}
+
+.vpm-alert button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.vpm-refresh {
+  height: 44px;
+  width: 44px;
+  border: 1px solid #ded3c6;
+  border-radius: 9px;
+  background: #fffdfa;
+  color: var(--vpm-charcoal);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.vpm-refresh:disabled {
+  opacity: .5;
+  cursor: wait;
+}
+
+.vpm-project-placeholder {
+  height: 48px;
+  width: 74px;
+  border-radius: 7px;
+  background: #eee4d9;
+  color: #89623a;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.vpm-status-select {
+  max-width: 145px;
+  padding: 8px 9px;
+  border: 0;
+  border-radius: 30px;
+  font: 600 12px "DM Sans", sans-serif;
+  cursor: pointer;
+  color: #3e4f38;
+  background: #e5efd9;
+}
+
+.vpm-status-select.planning,
+.vpm-status-select.not-started {
+  background: #eee8df;
+  color: #66513b;
+}
+
+.vpm-status-select.in-progress {
+  background: #e5efd9;
+  color: #335c2c;
+}
+
+.vpm-status-select.on-hold {
+  background: #f9e9ce;
+  color: #81551b;
+}
+
+.vpm-status-select.completed {
+  background: #e3efdc;
+  color: #335b2e;
+}
+
+.vpm-status-select.cancelled {
+  background: #f6e2dc;
+  color: #923c31;
+}
+
+.vpm-timeline {
+  gap: 5px;
+  white-space: normal;
+  min-width: 145px;
+  flex-wrap: wrap;
+}
+
+.vpm-timeline span {
+  color: var(--vpm-muted);
+}
+
+.vpm-team-avatars small {
+  font-size: 12px;
+}
+
+.vpm-pagination button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.vpm-project-form {
+  width: min(100%, 700px);
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+}
+
+.vpm-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 14px;
+}
+
+.vpm-form-grid label.wide {
+  grid-column: 1 / -1;
+}
+
+.vpm-modal label textarea {
+  display: block;
+  width: 100%;
+  padding: 11px 12px;
+  margin-top: 7px;
+  border: 1px solid var(--vpm-border);
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  color: var(--vpm-text);
+  font: 13px "DM Sans", sans-serif;
+  resize: vertical;
+}
+
+.vpm-modal label textarea:focus {
+  border-color: var(--vpm-brass);
+}
+
+.vpm-form-note {
+  font-size: 12px;
+  color: var(--vpm-muted);
+  line-height: 1.5;
+  margin-top: 3px;
+}
+
+.vpm-modal-actions button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+@media (max-width: 520px) {
+  .vpm-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vpm-form-grid label.wide {
+    grid-column: auto;
+  }
+
+  .vpm-project-form {
+    padding: 17px;
+  }
+
+  .vpm-refresh {
+    width: 100%;
+  }
+}
